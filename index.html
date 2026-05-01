@@ -1,0 +1,3303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Python &amp; Django Interview Prep — 140 Q&amp;A</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;600;700;800&display=swap');
+
+  :root {
+    --bg: #0a0a0f;
+    --surface: #12121a;
+    --card: #1a1a26;
+    --border: #2a2a3a;
+    --accent: #00ff88;
+    --accent2: #7c3aed;
+    --accent3: #f59e0b;
+    --text: #e8e8f0;
+    --muted: #6b6b80;
+    --code-bg: #0d0d14;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Syne', sans-serif;
+    min-height: 100vh;
+  }
+
+  /* Header */
+  .header {
+    background: linear-gradient(135deg, #0a0a0f 0%, #1a0a2e 50%, #0a1a0f 100%);
+    border-bottom: 1px solid var(--border);
+    padding: 2rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .header::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(ellipse at center, rgba(0,255,136,0.05) 0%, transparent 60%);
+    animation: pulse 4s ease-in-out infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); opacity: 0.5; }
+    50% { transform: scale(1.1); opacity: 1; }
+  }
+  .header h1 {
+    font-size: 2.2rem;
+    font-weight: 800;
+    background: linear-gradient(135deg, var(--accent), #00aaff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    position: relative;
+  }
+  .header p {
+    color: var(--muted);
+    margin-top: 0.5rem;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.85rem;
+    position: relative;
+  }
+  .badge {
+    display: inline-block;
+    background: rgba(0,255,136,0.1);
+    border: 1px solid rgba(0,255,136,0.3);
+    color: var(--accent);
+    padding: 0.25rem 0.75rem;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-family: 'Space Mono', monospace;
+    margin-top: 0.75rem;
+  }
+
+  /* Search */
+  .search-bar {
+    padding: 1.5rem 2rem;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  .search-bar input {
+    flex: 1;
+    min-width: 200px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 0.75rem 1rem;
+    color: var(--text);
+    font-family: 'Space Mono', monospace;
+    font-size: 0.85rem;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .search-bar input:focus { border-color: var(--accent); }
+  .search-bar input::placeholder { color: var(--muted); }
+
+  /* Nav */
+  .nav {
+    display: flex;
+    gap: 0.5rem;
+    padding: 1rem 2rem;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    overflow-x: auto;
+    flex-wrap: wrap;
+  }
+  .nav-btn {
+    background: var(--card);
+    border: 1px solid var(--border);
+    color: var(--muted);
+    padding: 0.4rem 0.9rem;
+    border-radius: 20px;
+    cursor: pointer;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.72rem;
+    white-space: nowrap;
+    transition: all 0.2s;
+  }
+  .nav-btn:hover, .nav-btn.active {
+    border-color: var(--accent);
+    color: var(--accent);
+    background: rgba(0,255,136,0.08);
+  }
+
+  /* Progress */
+  .progress-bar {
+    padding: 0.75rem 2rem;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--muted);
+  }
+  .bar {
+    flex: 1;
+    height: 4px;
+    background: var(--border);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+  .bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent), #00aaff);
+    border-radius: 2px;
+    transition: width 0.3s;
+  }
+  #progress-text { color: var(--accent); }
+
+  /* Main */
+  .main { padding: 2rem; max-width: 1000px; margin: 0 auto; }
+
+  /* Section */
+  .section { margin-bottom: 3rem; }
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .section-icon {
+    font-size: 1.5rem;
+    width: 2.5rem;
+    text-align: center;
+  }
+  .section-title {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--text);
+  }
+  .section-count {
+    margin-left: auto;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--muted);
+    background: var(--card);
+    padding: 0.2rem 0.6rem;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+  }
+
+  /* Q&A Card */
+  .qa-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    margin-bottom: 1rem;
+    overflow: hidden;
+    transition: border-color 0.2s;
+  }
+  .qa-card:hover { border-color: rgba(0,255,136,0.3); }
+  .qa-card.done { border-color: rgba(0,255,136,0.5); }
+  .qa-card.done .q-header { background: rgba(0,255,136,0.05); }
+
+  .q-header {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 1rem 1.25rem;
+    cursor: pointer;
+    user-select: none;
+    transition: background 0.2s;
+  }
+  .q-header:hover { background: rgba(255,255,255,0.02); }
+
+  .q-num {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--accent);
+    background: rgba(0,255,136,0.1);
+    padding: 0.2rem 0.5rem;
+    border-radius: 6px;
+    min-width: 2.5rem;
+    text-align: center;
+    flex-shrink: 0;
+  }
+  .q-text {
+    flex: 1;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--text);
+    line-height: 1.4;
+  }
+  .q-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex-shrink: 0;
+  }
+  .check-btn {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    border: 2px solid var(--border);
+    background: transparent;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.7rem;
+    transition: all 0.2s;
+    color: var(--muted);
+  }
+  .check-btn:hover { border-color: var(--accent); }
+  .qa-card.done .check-btn {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #000;
+  }
+  .toggle-icon {
+    color: var(--muted);
+    font-size: 0.8rem;
+    transition: transform 0.2s;
+  }
+  .qa-card.open .toggle-icon { transform: rotate(180deg); }
+
+  .q-answer {
+    display: none;
+    padding: 1.25rem;
+    border-top: 1px solid var(--border);
+    background: rgba(0,0,0,0.2);
+  }
+  .qa-card.open .q-answer { display: block; }
+
+  .answer-text {
+    color: #b8b8cc;
+    line-height: 1.7;
+    font-size: 0.9rem;
+    margin-bottom: 0.75rem;
+  }
+  .answer-text:last-child { margin-bottom: 0; }
+
+  /* Code block */
+  .code-block {
+    background: var(--code-bg);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--accent);
+    border-radius: 8px;
+    padding: 1rem;
+    margin: 0.75rem 0;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.78rem;
+    color: #a8d8a8;
+    overflow-x: auto;
+    line-height: 1.6;
+    white-space: pre;
+  }
+
+  /* Highlight */
+  .highlight {
+    background: rgba(0,255,136,0.1);
+    color: var(--accent);
+    padding: 0.1rem 0.4rem;
+    border-radius: 4px;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.85em;
+  }
+
+  /* Key point */
+  .key-point {
+    background: rgba(124,58,237,0.1);
+    border: 1px solid rgba(124,58,237,0.3);
+    border-radius: 8px;
+    padding: 0.75rem 1rem;
+    margin: 0.75rem 0;
+    color: #c4b5fd;
+    font-size: 0.85rem;
+    line-height: 1.6;
+  }
+  .key-point strong { color: #a78bfa; }
+
+  /* Table */
+  .table-wrap { overflow-x: auto; margin: 0.75rem 0; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.82rem;
+    font-family: 'Space Mono', monospace;
+  }
+  th {
+    background: rgba(0,255,136,0.1);
+    color: var(--accent);
+    padding: 0.6rem 0.8rem;
+    text-align: left;
+    border: 1px solid var(--border);
+  }
+  td {
+    padding: 0.5rem 0.8rem;
+    border: 1px solid var(--border);
+    color: #b8b8cc;
+  }
+  tr:hover td { background: rgba(255,255,255,0.02); }
+
+  /* Priority tag */
+  .priority {
+    display: inline-block;
+    font-size: 0.65rem;
+    padding: 0.15rem 0.5rem;
+    border-radius: 10px;
+    font-family: 'Space Mono', monospace;
+    margin-left: 0.5rem;
+    vertical-align: middle;
+  }
+  .priority.high { background: rgba(239,68,68,0.15); color: #f87171; border: 1px solid rgba(239,68,68,0.3); }
+  .priority.med { background: rgba(245,158,11,0.15); color: #fbbf24; border: 1px solid rgba(245,158,11,0.3); }
+
+  /* No results */
+  .no-results {
+    text-align: center;
+    padding: 3rem;
+    color: var(--muted);
+    font-family: 'Space Mono', monospace;
+  }
+
+  /* Scroll top */
+  .scroll-top {
+    position: fixed;
+    bottom: 2rem;
+    right: 2rem;
+    background: var(--accent);
+    color: #000;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: none;
+    cursor: pointer;
+    font-size: 1.2rem;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 20px rgba(0,255,136,0.4);
+    z-index: 100;
+  }
+  .scroll-top.visible { display: flex; }
+
+  @media (max-width: 600px) {
+    .header h1 { font-size: 1.5rem; }
+    .main { padding: 1rem; }
+    .nav { padding: 0.75rem 1rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>🎯 Python Experience Common Interview Questions</h1>
+  <p>Complete Q&A Guide for Python & Django Interviews</p>
+  <div class="badge">140 Questions • 10 Topics • Python Backend Developer</div>
+</div>
+
+<div class="search-bar">
+  <input type="text" id="searchInput" placeholder="🔍 Search questions..." oninput="filterQuestions()">
+</div>
+
+<div class="nav" id="navBar"></div>
+
+<div class="progress-bar">
+  <span>Progress:</span>
+  <div class="bar"><div class="bar-fill" id="barFill" style="width:0%"></div></div>
+  <span id="progress-text">0 / 140</span>
+</div>
+
+<div class="main" id="mainContent"></div>
+
+<div class="no-results" id="noResults" style="display:none">No questions found. Try a different search.</div>
+
+<button class="scroll-top" id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<script>
+const data = [
+  {
+    id: "python",
+    icon: "🐍",
+    title: "Python Basics",
+    questions: [
+      {
+        q: "What are Python's key features?",
+        priority: "med",
+        a: `Python is a high-level, interpreted, dynamically typed programming language. Key features include:
+• <strong>Easy to read/write</strong> — clean syntax, English-like code
+• <strong>Interpreted</strong> — runs line by line, no compilation needed
+• <strong>Dynamically typed</strong> — no need to declare variable types
+• <strong>Object-Oriented</strong> — supports OOPs concepts
+• <strong>Large standard library</strong> — batteries included
+• <strong>Cross-platform</strong> — runs on Windows, Mac, Linux
+• <strong>Open source and free</strong>
+• <strong>Supports multiple paradigms</strong> — OOP, functional, procedural`,
+        code: ``
+      },
+      {
+        q: "Mutable vs Immutable with examples",
+        priority: "high",
+        a: `<strong>Mutable</strong> — objects whose value CAN be changed after creation.
+<strong>Immutable</strong> — objects whose value CANNOT be changed after creation.`,
+        code: `# MUTABLE examples
+my_list = [1, 2, 3]
+my_list[0] = 10        # Works fine — list is mutable
+my_dict = {"a": 1}
+my_dict["b"] = 2       # Works fine — dict is mutable
+my_set = {1, 2, 3}
+my_set.add(4)          # Works fine — set is mutable
+
+# IMMUTABLE examples
+my_str = "hello"
+my_str[0] = "H"        # ERROR — strings are immutable
+my_tuple = (1, 2, 3)
+my_tuple[0] = 10       # ERROR — tuples are immutable
+my_int = 5
+# integers, floats, booleans are all immutable`
+      },
+      {
+        q: "List vs Tuple vs Set vs Dict — differences",
+        priority: "high",
+        a: `These are Python's 4 main collection types, each with distinct properties:`,
+        code: `# LIST — ordered, mutable, allows duplicates
+my_list = [1, 2, 2, 3]
+my_list.append(4)     # can modify
+
+# TUPLE — ordered, immutable, allows duplicates
+my_tuple = (1, 2, 2, 3)
+# my_tuple[0] = 10    # ERROR
+
+# SET — unordered, mutable, NO duplicates
+my_set = {1, 2, 2, 3}
+print(my_set)         # {1, 2, 3} — duplicates removed
+
+# DICT — key-value pairs, ordered(3.7+), mutable, unique keys
+my_dict = {"name": "Sam", "age": 25}
+my_dict["city"] = "Ahmedabad"  # can add`,
+        table: [
+          ["Type", "Ordered", "Mutable", "Duplicates", "Syntax"],
+          ["List", "✅", "✅", "✅", "[1,2,3]"],
+          ["Tuple", "✅", "❌", "✅", "(1,2,3)"],
+          ["Set", "❌", "✅", "❌", "{1,2,3}"],
+          ["Dict", "✅", "✅", "Keys:❌", '{"k":"v"}'],
+        ]
+      },
+      {
+        q: "What is list comprehension? Give example",
+        priority: "high",
+        a: `List comprehension is a concise way to create lists in a single line. Syntax: <span class="highlight">[expression for item in iterable if condition]</span>`,
+        code: `# Without list comprehension
+squares = []
+for i in range(10):
+    squares.append(i**2)
+
+# With list comprehension
+squares = [i**2 for i in range(10)]
+
+# With condition
+even_squares = [i**2 for i in range(10) if i % 2 == 0]
+
+# String manipulation
+names = ["sam", "rahul", "priya"]
+upper_names = [name.upper() for name in names]
+
+# Dict comprehension
+squared_dict = {i: i**2 for i in range(5)}`
+      },
+      {
+        q: "What is a lambda function?",
+        priority: "high",
+        a: `Lambda is an anonymous, one-line function defined using the <span class="highlight">lambda</span> keyword. It can take any number of arguments but has only one expression. Used when you need a simple function for a short time.`,
+        code: `# Syntax: lambda arguments: expression
+
+# Normal function
+def add(x, y):
+    return x + y
+
+# Lambda equivalent
+add = lambda x, y: x + y
+print(add(3, 4))   # 7
+
+# Used with sorted
+students = [("Alice", 85), ("Bob", 72), ("Charlie", 90)]
+sorted_students = sorted(students, key=lambda x: x[1])
+
+# Used with map, filter
+nums = [1, 2, 3, 4, 5]
+doubled = list(map(lambda x: x * 2, nums))
+evens = list(filter(lambda x: x % 2 == 0, nums))`
+      },
+      {
+        q: "What are decorators? Write one",
+        priority: "high",
+        a: `A decorator is a function that takes another function as input, adds some functionality, and returns the modified function. It uses the <span class="highlight">@</span> syntax and follows the wrapper pattern.`,
+        code: `# Basic decorator
+def my_decorator(func):
+    def wrapper(*args, **kwargs):
+        print("Before function runs")
+        result = func(*args, **kwargs)
+        print("After function runs")
+        return result
+    return wrapper
+
+@my_decorator
+def say_hello(name):
+    print(f"Hello, {name}!")
+
+say_hello("Sam")
+# Output:
+# Before function runs
+# Hello, Sam!
+# After function runs
+
+# Real example — timing decorator (used in production)
+import time
+def timer(func):
+    def wrapper(*args, **kwargs):
+        start = time.time()
+        result = func(*args, **kwargs)
+        end = time.time()
+        print(f"{func.__name__} took {end-start:.4f}s")
+        return result
+    return wrapper
+
+@timer
+def slow_function():
+    time.sleep(1)`
+      },
+      {
+        q: "What is *args and **kwargs?",
+        priority: "high",
+        a: `<strong>*args</strong> — allows a function to accept any number of positional arguments (stored as tuple).
+<strong>**kwargs</strong> — allows a function to accept any number of keyword arguments (stored as dict).`,
+        code: `# *args example
+def add(*args):
+    return sum(args)
+
+print(add(1, 2, 3))       # 6
+print(add(1, 2, 3, 4, 5)) # 15
+
+# **kwargs example
+def greet(**kwargs):
+    for key, value in kwargs.items():
+        print(f"{key}: {value}")
+
+greet(name="Sam", city="Ahmedabad", role="Backend Dev")
+
+# Both together
+def combined(*args, **kwargs):
+    print("args:", args)
+    print("kwargs:", kwargs)
+
+combined(1, 2, 3, name="Sam", age=25)`
+      },
+      {
+        q: "What is the difference between deepcopy and shallow copy?",
+        priority: "med",
+        a: `<strong>Shallow copy</strong> — creates new object but references to nested objects are shared.
+<strong>Deep copy</strong> — creates completely independent copy including all nested objects.`,
+        code: `import copy
+
+original = [[1, 2], [3, 4]]
+
+# Shallow copy
+shallow = copy.copy(original)
+shallow[0][0] = 99
+print(original)  # [[99, 2], [3, 4]] — ORIGINAL CHANGED!
+
+original = [[1, 2], [3, 4]]
+
+# Deep copy
+deep = copy.deepcopy(original)
+deep[0][0] = 99
+print(original)  # [[1, 2], [3, 4]] — ORIGINAL SAFE!`
+      },
+      {
+        q: "What are generators in Python?",
+        priority: "med",
+        a: `Generators are functions that use <span class="highlight">yield</span> instead of return. They produce values one at a time lazily — only when requested. This saves memory for large datasets.`,
+        code: `# Regular function — loads everything in memory
+def get_squares(n):
+    return [i**2 for i in range(n)]
+
+# Generator — lazy, produces one at a time
+def gen_squares(n):
+    for i in range(n):
+        yield i**2
+
+# Usage
+gen = gen_squares(1000000)  # No memory issue!
+print(next(gen))  # 0
+print(next(gen))  # 1
+print(next(gen))  # 4
+
+# Generator expression
+gen = (i**2 for i in range(10))`
+      },
+      {
+        q: "What is the difference between 'is' and '=='?",
+        priority: "high",
+        a: `<strong>==</strong> checks VALUE equality — are the values the same?
+<strong>is</strong> checks IDENTITY equality — are they the same object in memory?`,
+        code: `a = [1, 2, 3]
+b = [1, 2, 3]
+c = a
+
+print(a == b)   # True — same values
+print(a is b)   # False — different objects in memory
+print(a is c)   # True — same object (c points to a)
+
+# Common use: always use 'is' for None check
+if value is None:    # Correct
+    pass
+if value == None:    # Works but not recommended`
+      },
+      {
+        q: "What is a Python module vs package?",
+        priority: "med",
+        a: `<strong>Module</strong> — a single Python file (.py) containing functions, classes, variables.
+<strong>Package</strong> — a directory containing multiple modules with an __init__.py file.`,
+        code: `# Module example
+# math_utils.py
+def add(a, b):
+    return a + b
+
+# Importing a module
+import math_utils
+math_utils.add(1, 2)
+
+# Package structure
+my_package/
+    __init__.py
+    module1.py
+    module2.py
+    subpackage/
+        __init__.py
+        module3.py
+
+# Importing from package
+from my_package import module1
+from my_package.subpackage import module3`
+      },
+      {
+        q: "What is exception handling? Try/except/finally",
+        priority: "high",
+        a: `Exception handling prevents the program from crashing when errors occur. Python uses <span class="highlight">try/except/else/finally</span> blocks.`,
+        code: `# Basic exception handling
+try:
+    result = 10 / 0
+except ZeroDivisionError as e:
+    print(f"Error: {e}")
+finally:
+    print("This always runs")
+
+# Multiple exceptions
+try:
+    value = int("abc")
+except ValueError:
+    print("Invalid value")
+except TypeError:
+    print("Wrong type")
+except Exception as e:  # Catch all
+    print(f"Unexpected error: {e}")
+else:
+    print("No error occurred")  # runs if no exception
+finally:
+    print("Cleanup code here")
+
+# Custom exception
+class CustomError(Exception):
+    def __init__(self, message):
+        self.message = message
+        super().__init__(self.message)`
+      },
+      {
+        q: "What are Python's built-in data types?",
+        priority: "med",
+        a: `Python has several built-in data types organized by category:
+• <strong>Numeric</strong>: int, float, complex
+• <strong>Text</strong>: str
+• <strong>Sequence</strong>: list, tuple, range
+• <strong>Mapping</strong>: dict
+• <strong>Set</strong>: set, frozenset
+• <strong>Boolean</strong>: bool
+• <strong>Binary</strong>: bytes, bytearray
+• <strong>None</strong>: NoneType`,
+        code: `x = 10           # int
+y = 3.14         # float
+z = 2+3j         # complex
+name = "Hello"   # str
+my_list = [1,2]  # list
+my_tuple = (1,2) # tuple
+my_dict = {}     # dict
+my_set = {1,2}   # set
+flag = True      # bool
+nothing = None   # NoneType`
+      },
+      {
+        q: "What is the difference between append() and extend()?",
+        priority: "high",
+        a: `<strong>append()</strong> — adds a single element to the end of the list.
+<strong>extend()</strong> — adds all elements from an iterable to the list.`,
+        code: `my_list = [1, 2, 3]
+
+# append — adds one element (even if it's a list)
+my_list.append([4, 5])
+print(my_list)  # [1, 2, 3, [4, 5]]
+
+my_list = [1, 2, 3]
+
+# extend — adds each element of the iterable
+my_list.extend([4, 5])
+print(my_list)  # [1, 2, 3, 4, 5]
+
+# extend with string
+my_list.extend("ab")
+print(my_list)  # [1, 2, 3, 4, 5, 'a', 'b']`
+      },
+      {
+        q: "What is map(), filter(), reduce()?",
+        priority: "high",
+        a: `These are functional programming tools that work on iterables:
+<strong>map()</strong> — applies a function to each element
+<strong>filter()</strong> — filters elements based on a condition
+<strong>reduce()</strong> — reduces list to single value`,
+        code: `from functools import reduce
+
+nums = [1, 2, 3, 4, 5]
+
+# map — double each number
+doubled = list(map(lambda x: x * 2, nums))
+print(doubled)   # [2, 4, 6, 8, 10]
+
+# filter — keep only even numbers
+evens = list(filter(lambda x: x % 2 == 0, nums))
+print(evens)     # [2, 4]
+
+# reduce — sum all numbers
+total = reduce(lambda x, y: x + y, nums)
+print(total)     # 15`
+      },
+    ]
+  },
+  {
+    id: "oops",
+    icon: "🏗️",
+    title: "OOPs Concepts",
+    questions: [
+      {
+        q: "What are 4 pillars of OOPs? Explain each",
+        priority: "high",
+        a: `The 4 pillars are the foundation of Object Oriented Programming:`,
+        code: `# 1. ENCAPSULATION — bundling data + methods, hiding internal state
+class BankAccount:
+    def __init__(self):
+        self.__balance = 0  # private variable
+
+    def deposit(self, amount):
+        if amount > 0:
+            self.__balance += amount
+
+    def get_balance(self):
+        return self.__balance
+
+# 2. ABSTRACTION — hiding implementation details
+from abc import ABC, abstractmethod
+class Shape(ABC):
+    @abstractmethod
+    def area(self):  # interface only, no implementation
+        pass
+
+# 3. INHERITANCE — child inherits parent properties
+class Animal:
+    def breathe(self):
+        return "Breathing..."
+
+class Dog(Animal):
+    def speak(self):
+        return "Woof!"
+
+dog = Dog()
+dog.breathe()  # Inherited from Animal
+dog.speak()    # Dog's own method
+
+# 4. POLYMORPHISM — same method, different behavior
+class Cat(Animal):
+    def speak(self):
+        return "Meow!"
+
+animals = [Dog(), Cat()]
+for animal in animals:
+    print(animal.speak())  # Each behaves differently`
+      },
+      {
+        q: "What is a class vs object?",
+        priority: "high",
+        a: `<strong>Class</strong> — a blueprint or template that defines attributes and methods.
+<strong>Object</strong> — an instance of a class, created from the blueprint. Multiple objects can be created from one class.`,
+        code: `# Class is the blueprint
+class Car:
+    def __init__(self, brand, model, year):
+        self.brand = brand
+        self.model = model
+        self.year = year
+
+    def start(self):
+        return f"{self.brand} {self.model} started!"
+
+# Objects are instances of the class
+car1 = Car("Toyota", "Camry", 2022)
+car2 = Car("Honda", "Civic", 2023)
+
+print(car1.start())  # Toyota Camry started!
+print(car2.start())  # Honda Civic started!
+print(id(car1) == id(car2))  # False — different objects`
+      },
+      {
+        q: "What is __init__ method?",
+        priority: "high",
+        a: `<span class="highlight">__init__</span> is Python's constructor method. It is automatically called when an object is created. It initializes the object's attributes. The first parameter is always <span class="highlight">self</span> which refers to the current instance.`,
+        code: `class Person:
+    def __init__(self, name, age):
+        # This runs automatically when Person() is called
+        self.name = name
+        self.age = age
+        print(f"Person {name} created!")
+
+# Object creation automatically calls __init__
+p1 = Person("Sam", 25)  # prints: Person Sam created!
+print(p1.name)   # Sam
+print(p1.age)    # 25`
+      },
+      {
+        q: "What is inheritance? Types of inheritance?",
+        priority: "high",
+        a: `Inheritance allows a child class to acquire properties and methods of a parent class. It promotes code reuse.`,
+        code: `# Single Inheritance
+class Animal:
+    def eat(self): return "Eating"
+
+class Dog(Animal):
+    def speak(self): return "Woof"
+
+# Multiple Inheritance
+class Father:
+    def skill(self): return "Coding"
+
+class Mother:
+    def hobby(self): return "Reading"
+
+class Child(Father, Mother):  # inherits from both
+    pass
+
+# Multilevel Inheritance
+class Grandparent:
+    def trait(self): return "Wisdom"
+
+class Parent(Grandparent):
+    pass
+
+class GrandChild(Parent):  # inherits from Parent and Grandparent
+    pass
+
+# Hierarchical Inheritance
+class Animal:
+    def breathe(self): return "Breathing"
+
+class Dog(Animal): pass
+class Cat(Animal): pass  # Both inherit from Animal`
+      },
+      {
+        q: "What is multiple inheritance? Diamond problem?",
+        priority: "med",
+        a: `When a class inherits from more than one class. The Diamond Problem occurs when a class inherits from two classes that both inherit from the same base class. Python solves this using MRO (Method Resolution Order).`,
+        code: `# Diamond Problem
+class A:
+    def method(self):
+        print("A's method")
+
+class B(A):
+    def method(self):
+        print("B's method")
+
+class C(A):
+    def method(self):
+        print("C's method")
+
+class D(B, C):  # Diamond!
+    pass
+
+d = D()
+d.method()  # B's method — Python uses MRO (left to right)
+
+# Check MRO
+print(D.__mro__)
+# D -> B -> C -> A -> object`
+      },
+      {
+        q: "What is polymorphism? Give example",
+        priority: "high",
+        a: `Polymorphism means "many forms". The same method name behaves differently based on the object calling it. Python supports polymorphism through method overriding and duck typing.`,
+        code: `# Method Overriding (Runtime Polymorphism)
+class Shape:
+    def area(self):
+        return 0
+
+class Circle(Shape):
+    def __init__(self, r): self.r = r
+    def area(self): return 3.14 * self.r ** 2
+
+class Rectangle(Shape):
+    def __init__(self, l, w): self.l = l; self.w = w
+    def area(self): return self.l * self.w
+
+shapes = [Circle(5), Rectangle(4, 6)]
+for shape in shapes:
+    print(shape.area())  # Different behavior, same method name!
+
+# Duck Typing (Python's way)
+class Dog:
+    def speak(self): return "Woof!"
+
+class Cat:
+    def speak(self): return "Meow!"
+
+class Robot:
+    def speak(self): return "Beep boop!"
+
+for obj in [Dog(), Cat(), Robot()]:
+    print(obj.speak())  # All have speak() — duck typing!`
+      },
+      {
+        q: "What is encapsulation?",
+        priority: "high",
+        a: `Encapsulation is wrapping data (attributes) and methods into a single unit (class) and restricting direct access to internal data. Python uses naming conventions for access control:
+• <span class="highlight">name</span> — public (accessible anywhere)
+• <span class="highlight">_name</span> — protected (should not access outside class/subclass)
+• <span class="highlight">__name</span> — private (name mangled, hidden from outside)`,
+        code: `class Employee:
+    def __init__(self, name, salary):
+        self.name = name           # public
+        self._department = "IT"    # protected
+        self.__salary = salary     # private
+
+    def get_salary(self):          # getter method
+        return self.__salary
+
+    def set_salary(self, amount):  # setter method
+        if amount > 0:
+            self.__salary = amount
+
+emp = Employee("Sam", 50000)
+print(emp.name)          # Works
+print(emp._department)   # Works but not recommended
+# print(emp.__salary)    # ERROR — private!
+print(emp.get_salary())  # 50000 — access via method`
+      },
+      {
+        q: "What is abstraction? Abstract class in Python?",
+        priority: "high",
+        a: `Abstraction hides implementation details and shows only essential features. In Python, we use <span class="highlight">ABC (Abstract Base Class)</span> from the <span class="highlight">abc</span> module.`,
+        code: `from abc import ABC, abstractmethod
+
+class Vehicle(ABC):  # Abstract class
+    @abstractmethod
+    def start(self):  # Abstract method — must be implemented
+        pass
+
+    @abstractmethod
+    def stop(self):
+        pass
+
+    def fuel_type(self):  # Concrete method — optional to override
+        return "Petrol"
+
+class Car(Vehicle):
+    def start(self):
+        return "Car starting with key!"
+
+    def stop(self):
+        return "Car stopped!"
+
+# vehicle = Vehicle()  # ERROR! Can't instantiate abstract class
+car = Car()           # Works fine
+print(car.start())    # Car starting with key!`
+      },
+      {
+        q: "@staticmethod vs @classmethod vs instance method",
+        priority: "high",
+        a: `Three types of methods in Python classes, each with different access levels:`,
+        code: `class MyClass:
+    class_var = "I am class variable"
+
+    def __init__(self, value):
+        self.instance_var = value
+
+    # Instance method — has access to instance (self) and class
+    def instance_method(self):
+        return f"Instance: {self.instance_var}, Class: {self.class_var}"
+
+    # Class method — has access to class (cls) but not instance
+    @classmethod
+    def class_method(cls):
+        return f"Class var: {cls.class_var}"
+
+    # Static method — no access to instance or class
+    @staticmethod
+    def static_method(x, y):
+        return x + y  # just a utility function
+
+obj = MyClass("hello")
+print(obj.instance_method())        # needs object
+print(MyClass.class_method())       # can call on class
+print(MyClass.static_method(3, 4))  # can call on class`
+      },
+      {
+        q: "What are magic/dunder methods? (__str__, __repr__, __len__)",
+        priority: "med",
+        a: `Magic (dunder = double underscore) methods are special methods that Python calls automatically in specific situations. They customize object behavior.`,
+        code: `class Book:
+    def __init__(self, title, pages):
+        self.title = title
+        self.pages = pages
+
+    def __str__(self):
+        # Called by print() and str()
+        return f"'{self.title}'"
+
+    def __repr__(self):
+        # Called in Python shell, for debugging
+        return f"Book('{self.title}', {self.pages})"
+
+    def __len__(self):
+        # Called by len()
+        return self.pages
+
+    def __eq__(self, other):
+        # Called by ==
+        return self.title == other.title
+
+    def __add__(self, other):
+        # Called by +
+        return Book(self.title + " & " + other.title, self.pages + other.pages)
+
+b1 = Book("Python", 300)
+b2 = Book("Django", 250)
+print(b1)          # 'Python'
+print(len(b1))     # 300
+print(b1 == b2)    # False`
+      },
+      {
+        q: "What is method overriding?",
+        priority: "high",
+        a: `Method overriding occurs when a child class provides its own implementation of a method already defined in the parent class. The child's method replaces the parent's when called on a child object.`,
+        code: `class Animal:
+    def speak(self):
+        return "Some sound"
+
+    def breathe(self):
+        return "Breathing air"
+
+class Dog(Animal):
+    def speak(self):          # OVERRIDES parent's speak()
+        return "Woof Woof!"
+
+class Cat(Animal):
+    def speak(self):          # OVERRIDES parent's speak()
+        return "Meow!"
+
+dog = Dog()
+cat = Cat()
+print(dog.speak())    # Woof Woof! — Dog's version
+print(cat.speak())    # Meow! — Cat's version
+print(dog.breathe())  # Breathing air — inherited, not overridden`
+      },
+      {
+        q: "What is method overloading in Python?",
+        priority: "med",
+        a: `Python does NOT support traditional method overloading (same method name, different parameters). If you define the same method twice, the second definition replaces the first. Instead, Python uses default arguments or *args to achieve similar behavior.`,
+        code: `# Python's way of "overloading" with default args
+class Calculator:
+    def add(self, a, b=0, c=0):
+        return a + b + c
+
+calc = Calculator()
+print(calc.add(5))        # 5
+print(calc.add(5, 3))     # 8
+print(calc.add(5, 3, 2))  # 10
+
+# Using *args
+class Calculator2:
+    def add(self, *args):
+        return sum(args)
+
+c = Calculator2()
+print(c.add(1))         # 1
+print(c.add(1, 2))      # 3
+print(c.add(1, 2, 3))   # 6`
+      },
+      {
+        q: "What is super() keyword?",
+        priority: "high",
+        a: `<span class="highlight">super()</span> is used to call methods from the parent class. It's commonly used in __init__ to initialize parent class attributes without explicitly naming the parent class.`,
+        code: `class Animal:
+    def __init__(self, name, age):
+        self.name = name
+        self.age = age
+
+    def describe(self):
+        return f"{self.name}, age {self.age}"
+
+class Dog(Animal):
+    def __init__(self, name, age, breed):
+        super().__init__(name, age)  # calls Animal's __init__
+        self.breed = breed           # adds Dog-specific attribute
+
+    def describe(self):
+        parent_desc = super().describe()  # calls parent method
+        return f"{parent_desc}, breed: {self.breed}"
+
+dog = Dog("Rex", 3, "Labrador")
+print(dog.describe())  # Rex, age 3, breed: Labrador`
+      },
+      {
+        q: "What is @property decorator?",
+        priority: "med",
+        a: `<span class="highlight">@property</span> allows you to define methods that can be accessed like attributes (no parentheses). Used for controlled access to private attributes — getters and setters in Pythonic way.`,
+        code: `class Circle:
+    def __init__(self, radius):
+        self._radius = radius
+
+    @property
+    def radius(self):           # getter
+        return self._radius
+
+    @radius.setter
+    def radius(self, value):    # setter with validation
+        if value < 0:
+            raise ValueError("Radius cannot be negative")
+        self._radius = value
+
+    @property
+    def area(self):             # computed property
+        return 3.14 * self._radius ** 2
+
+c = Circle(5)
+print(c.radius)    # 5 — accessed like attribute, not c.radius()
+print(c.area)      # 78.5
+c.radius = 10      # calls setter
+c.radius = -1      # raises ValueError`
+      },
+      {
+        q: "What is the difference between class variable and instance variable?",
+        priority: "high",
+        a: `<strong>Class variable</strong> — shared across ALL instances of the class. Defined at class level.
+<strong>Instance variable</strong> — unique to each instance. Defined in __init__ with self.`,
+        code: `class Employee:
+    company = "XYZ Company"      # Class variable — shared
+    employee_count = 0         # Class variable
+
+    def __init__(self, name, salary):
+        self.name = name       # Instance variable — unique
+        self.salary = salary   # Instance variable
+        Employee.employee_count += 1
+
+emp1 = Employee("Sam", 50000)
+emp2 = Employee("Rahul", 60000)
+
+print(emp1.company)        # XYZ Company
+print(emp2.company)        # XYZ Company
+print(Employee.company)    # XYZ Company — same for all
+
+print(emp1.name)           # Sam — unique
+print(emp2.name)           # Rahul — unique
+print(Employee.employee_count)  # 2`
+      },
+    ]
+  },
+  {
+    id: "dsa",
+    icon: "🧮",
+    title: "DSA — Arrays & Strings",
+    questions: [
+      { q: "Reverse an array", priority: "high", a: "Reverse a list using slicing or built-in reverse method.", code: `arr = [1, 2, 3, 4, 5]
+
+# Method 1: Slicing
+print(arr[::-1])          # [5, 4, 3, 2, 1]
+
+# Method 2: reverse() — in-place
+arr.reverse()
+print(arr)                # [5, 4, 3, 2, 1]
+
+# Method 3: Manual (for interview)
+def reverse_array(arr):
+    left, right = 0, len(arr) - 1
+    while left < right:
+        arr[left], arr[right] = arr[right], arr[left]
+        left += 1
+        right -= 1
+    return arr` },
+      { q: "Find maximum and minimum in array", priority: "high", a: "Find max/min using built-in or manual traversal.", code: `arr = [3, 1, 4, 1, 5, 9, 2, 6]
+
+# Built-in
+print(max(arr))   # 9
+print(min(arr))   # 1
+
+# Manual (for interview)
+def find_max_min(arr):
+    max_val = arr[0]
+    min_val = arr[0]
+    for num in arr:
+        if num > max_val: max_val = num
+        if num < min_val: min_val = num
+    return max_val, min_val
+
+print(find_max_min(arr))  # (9, 1)` },
+      { q: "Two Sum problem", priority: "high", a: "Find two numbers that add up to a target. Use HashMap for O(n) solution.", code: `def two_sum(nums, target):
+    seen = {}                    # value -> index
+    for i, num in enumerate(nums):
+        complement = target - num
+        if complement in seen:
+            return [seen[complement], i]
+        seen[num] = i
+    return []
+
+print(two_sum([2, 7, 11, 15], 9))   # [0, 1]
+print(two_sum([3, 2, 4], 6))        # [1, 2]
+# Time: O(n), Space: O(n)` },
+      { q: "Find duplicates in array", priority: "high", a: "Find elements that appear more than once.", code: `def find_duplicates(arr):
+    seen = set()
+    duplicates = []
+    for num in arr:
+        if num in seen and num not in duplicates:
+            duplicates.append(num)
+        seen.add(num)
+    return duplicates
+
+print(find_duplicates([1, 2, 3, 2, 4, 3, 5]))  # [2, 3]
+
+# Using Counter
+from collections import Counter
+def find_duplicates2(arr):
+    count = Counter(arr)
+    return [k for k, v in count.items() if v > 1]` },
+      { q: "Remove duplicates from array", priority: "high", a: "Remove duplicate elements from a list.", code: `arr = [1, 2, 2, 3, 3, 4, 5, 5]
+
+# Method 1: Using set (loses order)
+unique = list(set(arr))
+
+# Method 2: dict.fromkeys (preserves order)
+unique = list(dict.fromkeys(arr))
+print(unique)  # [1, 2, 3, 4, 5]
+
+# Method 3: Manual
+def remove_dupes(arr):
+    seen = set()
+    result = []
+    for num in arr:
+        if num not in seen:
+            result.append(num)
+            seen.add(num)
+    return result` },
+      { q: "Sort array without built-in sort", priority: "med", a: "Implement bubble sort or selection sort manually.", code: `# Bubble Sort — O(n²)
+def bubble_sort(arr):
+    n = len(arr)
+    for i in range(n):
+        for j in range(0, n-i-1):
+            if arr[j] > arr[j+1]:
+                arr[j], arr[j+1] = arr[j+1], arr[j]
+    return arr
+
+print(bubble_sort([64, 34, 25, 12, 22]))  # [12, 22, 25, 34, 64]` },
+      { q: "Find missing number in 1 to N", priority: "high", a: "Find the one missing number in a sequence from 1 to N.", code: `# Using sum formula: sum(1..N) = N*(N+1)/2
+def find_missing(arr, n):
+    expected_sum = n * (n + 1) // 2
+    actual_sum = sum(arr)
+    return expected_sum - actual_sum
+
+print(find_missing([1, 2, 4, 5, 6], 6))  # 3` },
+      { q: "Rotate array by K positions", priority: "med", a: "Shift all elements K positions to the right.", code: `def rotate(arr, k):
+    n = len(arr)
+    k = k % n  # handle k > n
+    return arr[-k:] + arr[:-k]
+
+print(rotate([1,2,3,4,5], 2))  # [4, 5, 1, 2, 3]
+
+# In-place using slicing
+arr = [1, 2, 3, 4, 5]
+k = 2
+arr[:] = arr[-k:] + arr[:-k]` },
+      { q: "Merge two sorted arrays", priority: "med", a: "Merge two sorted arrays into one sorted array.", code: `def merge_sorted(arr1, arr2):
+    result = []
+    i = j = 0
+    while i < len(arr1) and j < len(arr2):
+        if arr1[i] <= arr2[j]:
+            result.append(arr1[i]); i += 1
+        else:
+            result.append(arr2[j]); j += 1
+    result.extend(arr1[i:])
+    result.extend(arr2[j:])
+    return result
+
+print(merge_sorted([1,3,5], [2,4,6]))  # [1,2,3,4,5,6]` },
+      { q: "Find second largest element", priority: "high", a: "Find the second largest unique element in an array.", code: `def second_largest(arr):
+    unique = list(set(arr))
+    if len(unique) < 2:
+        return None
+    unique.sort()
+    return unique[-2]
+
+print(second_largest([5, 2, 8, 1, 8, 4]))  # 5
+
+# Without sorting
+def second_largest2(arr):
+    first = second = float('-inf')
+    for num in arr:
+        if num > first:
+            second = first
+            first = num
+        elif num > second and num != first:
+            second = num
+    return second` },
+      { q: "Reverse a string", priority: "high", a: "Reverse a string using slicing or manual method.", code: `s = "Sam"
+
+# Method 1: Slicing (easiest)
+print(s[::-1])   # uhsnamiH
+
+# Method 2: join + reversed
+print(''.join(reversed(s)))
+
+# Method 3: Manual loop
+def reverse_str(s):
+    result = ""
+    for char in s:
+        result = char + result
+    return result` },
+      { q: "Check if palindrome", priority: "high", a: "A palindrome reads the same forwards and backwards (e.g., 'racecar', 'madam').", code: `def is_palindrome(s):
+    # Clean: lowercase, remove spaces and punctuation
+    s = s.lower().replace(" ", "")
+    return s == s[::-1]
+
+print(is_palindrome("racecar"))     # True
+print(is_palindrome("hello"))       # False
+print(is_palindrome("A man a plan a canal Panama"))  # True (after cleaning)
+
+# Two pointer approach
+def is_palindrome2(s):
+    left, right = 0, len(s) - 1
+    while left < right:
+        if s[left] != s[right]:
+            return False
+        left += 1
+        right -= 1
+    return True` },
+      { q: "Check if two strings are anagrams", priority: "high", a: "Two strings are anagrams if they contain the same characters with same frequency.", code: `def is_anagram(s1, s2):
+    # Method 1: Sort and compare
+    return sorted(s1.lower()) == sorted(s2.lower())
+
+print(is_anagram("listen", "silent"))  # True
+print(is_anagram("hello", "world"))    # False
+
+# Method 2: Counter (more efficient)
+from collections import Counter
+def is_anagram2(s1, s2):
+    return Counter(s1.lower()) == Counter(s2.lower())` },
+      { q: "Count vowels in string", priority: "high", a: "Count the number of vowels (a, e, i, o, u) in a string.", code: `def count_vowels(s):
+    vowels = set('aeiouAEIOU')
+    return sum(1 for char in s if char in vowels)
+
+print(count_vowels("Sam"))   # 3 (i, a, u)
+print(count_vowels("Hello World"))  # 3
+
+# One liner
+count = len([c for c in "Sam" if c.lower() in 'aeiou'])` },
+      { q: "Remove duplicate characters from string", priority: "med", a: "Remove repeated characters while preserving order.", code: `def remove_duplicates(s):
+    seen = set()
+    result = []
+    for char in s:
+        if char not in seen:
+            result.append(char)
+            seen.add(char)
+    return ''.join(result)
+
+print(remove_duplicates("sam"))  # himansu
+print(remove_duplicates("programming"))  # progamin` },
+      { q: "Reverse words in a sentence", priority: "high", a: "Reverse the order of words in a sentence.", code: `def reverse_words(sentence):
+    words = sentence.split()
+    return ' '.join(words[::-1])
+
+print(reverse_words("Hello World Python"))  # Python World Hello
+
+# One liner
+result = ' '.join("Hello World Python".split()[::-1])` },
+      { q: "Find most frequent character", priority: "med", a: "Find the character that appears most often in a string.", code: `from collections import Counter
+
+def most_frequent(s):
+    count = Counter(s)
+    return max(count, key=count.get)
+
+print(most_frequent("sam"))  # h (appears twice)
+
+# Without Counter
+def most_frequent2(s):
+    freq = {}
+    for char in s:
+        freq[char] = freq.get(char, 0) + 1
+    return max(freq, key=freq.get)` },
+      { q: "Check if string is substring of another", priority: "high", a: "Check if one string exists within another.", code: `# Method 1: Python 'in' operator
+print("man" in "sam")    # True
+print("xyz" in "sam")    # False
+
+# Method 2: find()
+s = "sam"
+print(s.find("man"))    # 2 (index) or -1 if not found
+
+# Method 3: Manual
+def is_substring(s, sub):
+    for i in range(len(s) - len(sub) + 1):
+        if s[i:i+len(sub)] == sub:
+            return True
+    return False` },
+      { q: "Count occurrences of each character", priority: "med", a: "Count how many times each character appears.", code: `from collections import Counter
+
+s = "sam"
+count = Counter(s)
+print(dict(count))  # {'h': 2, 'i': 1, 'm': 1, 'a': 1, 'n': 1, 's': 1, 'u': 1}
+
+# Manual approach
+def char_count(s):
+    freq = {}
+    for char in s:
+        freq[char] = freq.get(char, 0) + 1
+    return freq
+
+print(char_count("hello"))  # {'h':1, 'e':1, 'l':2, 'o':1}` },
+      { q: "Convert string to integer (without int())", priority: "med", a: "Implement atoi — convert string to integer manually.", code: `def str_to_int(s):
+    s = s.strip()
+    result = 0
+    sign = 1
+    i = 0
+
+    if s[0] == '-':
+        sign = -1
+        i = 1
+    elif s[0] == '+':
+        i = 1
+
+    for char in s[i:]:
+        if not char.isdigit():
+            raise ValueError("Invalid character")
+        result = result * 10 + (ord(char) - ord('0'))
+
+    return sign * result
+
+print(str_to_int("123"))    # 123
+print(str_to_int("-456"))   # -456` },
+    ]
+  },
+  {
+    id: "django",
+    icon: "🦄",
+    title: "Django",
+    questions: [
+      { q: "Explain Django's MVT architecture", priority: "high", a: `Django follows MVT — Model, View, Template pattern:
+• <strong>Model</strong> — defines data structure, handles database interaction (ORM)
+• <strong>View</strong> — contains business logic, processes HTTP requests, returns responses
+• <strong>Template</strong> — HTML presentation layer with Django template tags
+• <strong>URLs</strong> — routes incoming requests to the right View
+
+Unlike traditional MVC, Django's View acts as the Controller.`, code: `# Model — database layer
+class Product(models.Model):
+    name = models.CharField(max_length=200)
+    price = models.DecimalField(max_digits=10, decimal_places=2)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+# View — business logic
+from django.shortcuts import render
+def product_list(request):
+    products = Product.objects.all()
+    return render(request, 'products/list.html', {'products': products})
+
+# URL — routing
+urlpatterns = [
+    path('products/', views.product_list, name='product-list'),
+]
+
+# Template — presentation (products/list.html)
+# {% for product in products %}
+#   <h2>{{ product.name }}</h2>
+# {% endfor %}` },
+      { q: "What is Django's request/response lifecycle?", priority: "high", a: `When a request hits Django, it goes through this lifecycle:
+1. Browser sends HTTP request
+2. WSGI server receives it (Gunicorn/uWSGI)
+3. Django's URL resolver matches the URL pattern
+4. Middleware chain processes the request (authentication, sessions, etc.)
+5. View function executes business logic
+6. Model queries database if needed
+7. Template renders HTML
+8. Middleware processes the response
+9. HTTP response sent back to browser`, code: `# Simplified lifecycle
+Request → urls.py → Middleware → View → Model → Template → Middleware → Response
+
+# Middleware example
+MIDDLEWARE = [
+    'django.middleware.security.SecurityMiddleware',
+    'django.contrib.sessions.middleware.SessionMiddleware',
+    'django.middleware.common.CommonMiddleware',
+    'django.middleware.csrf.CsrfViewMiddleware',
+    'django.contrib.auth.middleware.AuthenticationMiddleware',
+]` },
+      { q: "What is Django ORM?", priority: "high", a: `ORM (Object Relational Mapper) lets us interact with the database using Python code instead of raw SQL. Django ORM converts Python objects to SQL queries automatically. QuerySets are LAZY — they don't hit the database until you actually use the data.`, code: `# Instead of SQL:
+# SELECT * FROM products WHERE price > 100
+
+# Django ORM equivalent:
+products = Product.objects.filter(price__gt=100)
+
+# QuerySets are lazy — this doesn't hit DB yet!
+qs = Product.objects.all()
+
+# Database hit happens only when:
+list(qs)           # evaluating to list
+qs[0]              # indexing
+for p in qs:       # iterating
+len(qs)            # length
+bool(qs)           # boolean check` },
+      { q: "What is a QuerySet? Is it lazy?", priority: "high", a: `A QuerySet represents a collection of database objects. Yes, QuerySets are LAZY — they don't execute the database query until the data is actually needed. This optimization prevents unnecessary database calls.`, code: `# Lazy evaluation demo
+from django.db import connection
+
+qs = Product.objects.filter(price__gt=100)  # NO DB query yet
+qs = qs.order_by('name')                    # NO DB query yet
+qs = qs.exclude(name="test")               # NO DB query yet
+
+# DB query happens HERE
+products = list(qs)  # ONE optimized query!
+
+# Force evaluation methods
+list(qs)         # list conversion
+bool(qs)         # bool check
+len(qs)          # len()
+qs[0]            # indexing
+for p in qs:     # iteration` },
+      { q: "select_related vs prefetch_related?", priority: "high", a: `Both optimize database queries to avoid N+1 query problem:
+• <span class="highlight">select_related</span> — does a SQL JOIN, good for ForeignKey (Many-to-One, One-to-One)
+• <span class="highlight">prefetch_related</span> — does separate queries and joins in Python, good for ManyToMany or reverse ForeignKey`, code: `# N+1 Problem (BAD — 101 queries for 100 posts)
+posts = Post.objects.all()
+for post in posts:
+    print(post.author.name)  # New query for each post!
+
+# select_related (GOOD for ForeignKey — 1 SQL JOIN)
+posts = Post.objects.select_related('author').all()
+for post in posts:
+    print(post.author.name)  # No extra query!
+
+# prefetch_related (GOOD for ManyToMany — 2 queries)
+posts = Post.objects.prefetch_related('tags').all()
+for post in posts:
+    print(post.tags.all())  # No extra query!
+
+# Real example from XYZ Company:
+products = Product.objects.select_related('category')\
+                          .prefetch_related('tags', 'reviews')` },
+      { q: "How do you optimize slow database queries in Django?", priority: "high", a: `At XYZ Company I improved performance by 40% using these techniques:
+1. Use select_related/prefetch_related to avoid N+1
+2. Use only() or defer() to select specific fields
+3. Add database indexes on frequently filtered columns
+4. Use values() or values_list() when you don't need full objects
+5. Use bulk_create/bulk_update instead of individual saves
+6. Cache with Redis for repeated queries`, code: `# only() — fetch only needed fields
+users = User.objects.only('id', 'name', 'email')
+
+# defer() — exclude heavy fields
+users = User.objects.defer('bio', 'large_text_field')
+
+# values() — returns dicts, faster
+products = Product.objects.values('id', 'name', 'price')
+
+# bulk_create — one query instead of N
+Product.objects.bulk_create([
+    Product(name="A", price=100),
+    Product(name="B", price=200),
+])
+
+# Adding index in model
+class Product(models.Model):
+    name = models.CharField(max_length=200, db_index=True)
+    price = models.DecimalField(...)
+
+    class Meta:
+        indexes = [
+            models.Index(fields=['category', 'price'])
+        ]` },
+      { q: "What is F() expression in Django ORM?", priority: "med", a: `<span class="highlight">F()</span> allows referencing model fields directly in queries without pulling data into Python. This prevents race conditions in concurrent updates and is more efficient.`, code: `from django.db.models import F
+
+# WITHOUT F() — race condition risk!
+product = Product.objects.get(id=1)
+product.views += 1  # Python fetches value, Python adds, saves back
+product.save()
+
+# WITH F() — atomic, no race condition!
+Product.objects.filter(id=1).update(views=F('views') + 1)
+
+# Comparing fields
+# Find products where discount > original_price * 0.3
+Product.objects.filter(discount__gt=F('original_price') * 0.3)` },
+      { q: "What is Q() object in Django?", priority: "med", a: `<span class="highlight">Q()</span> objects enable complex queries with OR, AND, NOT conditions. Normal filter() only supports AND conditions.`, code: `from django.db.models import Q
+
+# AND (normal filter)
+Product.objects.filter(price__gt=100, category="Electronics")
+
+# OR using Q()
+Product.objects.filter(Q(price__gt=100) | Q(category="Electronics"))
+
+# NOT using Q()
+Product.objects.filter(~Q(category="Electronics"))
+
+# Complex combination
+Product.objects.filter(
+    Q(price__gt=100) & Q(price__lt=500) | Q(featured=True)
+)` },
+      { q: "Difference between filter() and exclude()?", priority: "high", a: `<strong>filter()</strong> — returns objects that MATCH the condition.
+<strong>exclude()</strong> — returns objects that DO NOT match the condition. Opposite of filter.`, code: `# filter — get active users
+active_users = User.objects.filter(is_active=True)
+
+# exclude — get all users except inactive
+active_users = User.objects.exclude(is_active=False)
+
+# Both are equivalent above, but different use cases:
+
+# Get products NOT in "Electronics" category
+non_electronics = Product.objects.exclude(category="Electronics")
+
+# Can be chained
+result = Product.objects.filter(price__gt=100).exclude(stock=0)` },
+      { q: "What is annotate() and aggregate()?", priority: "med", a: `<strong>aggregate()</strong> — computes a single value for the entire queryset.
+<strong>annotate()</strong> — adds computed values to each object in the queryset.`, code: `from django.db.models import Count, Avg, Sum, Max, Min
+
+# AGGREGATE — one value for all
+stats = Product.objects.aggregate(
+    avg_price=Avg('price'),
+    max_price=Max('price'),
+    total=Count('id')
+)
+print(stats)  # {'avg_price': 250.5, 'max_price': 1000, 'total': 50}
+
+# ANNOTATE — per object value
+categories = Category.objects.annotate(
+    product_count=Count('products')
+)
+for cat in categories:
+    print(cat.name, cat.product_count)  # each category has count` },
+      { q: "How do you do database migrations in Django?", priority: "high", a: `Migrations track changes to your models and apply them to the database. They are Django's version control for the database schema.`, code: `# Step 1: Make changes to your model
+class Product(models.Model):
+    name = models.CharField(max_length=200)
+    price = models.DecimalField(max_digits=10, decimal_places=2)
+    discount = models.FloatField(default=0)  # NEW FIELD ADDED
+
+# Step 2: Create migration file
+python manage.py makemigrations
+
+# Step 3: Apply migration to database
+python manage.py migrate
+
+# Other useful commands:
+python manage.py showmigrations           # list all migrations
+python manage.py migrate app 0002         # migrate to specific version
+python manage.py migrate app zero         # rollback all migrations
+python manage.py sqlmigrate app 0001      # see the SQL` },
+      { q: "What is the difference between null=True and blank=True?", priority: "high", a: `<strong>null=True</strong> — allows NULL values in the DATABASE column.
+<strong>blank=True</strong> — allows empty values during FORM VALIDATION (Django forms/DRF serializers).
+They serve different purposes!`, code: `class Profile(models.Model):
+    # bio can be empty in forms AND NULL in database
+    bio = models.TextField(null=True, blank=True)
+
+    # phone can be empty in forms but stores "" in DB (not NULL)
+    phone = models.CharField(max_length=15, blank=True)
+
+    # age cannot be empty in forms but CAN be NULL in DB
+    age = models.IntegerField(null=True)
+
+    # name is required in both forms and database
+    name = models.CharField(max_length=100)
+
+# For strings (CharField, TextField): use blank=True, NOT null=True
+# Django stores empty string "" instead of NULL for strings
+# For numbers, dates: use null=True when field is optional` },
+      { q: "What is middleware in Django? How to write custom middleware?", priority: "high", a: `Middleware is a framework of hooks into Django's request/response processing. It's code that runs before the view and after the response. At XYZ Company I wrote custom middleware for authentication, rate limiting, and logging.`, code: `# Custom Middleware — logs all requests
+import time
+import logging
+
+logger = logging.getLogger(__name__)
+
+class RequestLoggingMiddleware:
+    def __init__(self, get_response):
+        self.get_response = get_response
+
+    def __call__(self, request):
+        # Code before the view runs
+        start_time = time.time()
+        logger.info(f"Request: {request.method} {request.path}")
+
+        response = self.get_response(request)  # View runs here
+
+        # Code after the view runs
+        duration = time.time() - start_time
+        logger.info(f"Response: {response.status_code} | Time: {duration:.3f}s")
+
+        return response
+
+# Add to settings.py
+MIDDLEWARE = [
+    ...
+    'myapp.middleware.RequestLoggingMiddleware',
+]` },
+      { q: "What are Django signals? Give example", priority: "med", a: `Signals allow decoupled components to get notified when certain events happen. Common signals: <span class="highlight">post_save</span>, <span class="highlight">pre_save</span>, <span class="highlight">post_delete</span>.`, code: `from django.db.models.signals import post_save
+from django.dispatch import receiver
+from django.contrib.auth.models import User
+
+# Auto-create profile when user is created
+@receiver(post_save, sender=User)
+def create_user_profile(sender, instance, created, **kwargs):
+    if created:
+        Profile.objects.create(user=instance)
+
+@receiver(post_save, sender=User)
+def save_user_profile(sender, instance, **kwargs):
+    instance.profile.save()
+
+# Custom signal
+from django.dispatch import Signal
+
+order_completed = Signal()  # custom signal
+
+# Emit signal
+order_completed.send(sender=Order, order_id=123)
+
+# Listen to signal
+@receiver(order_completed)
+def send_confirmation_email(sender, order_id, **kwargs):
+    # send email logic
+    pass` },
+      { q: "What is Celery and how did you use it?", priority: "high", a: `Celery is an asynchronous task queue. It allows you to run time-consuming tasks in the background without blocking the main web request. At XYZ Company, I used Celery with Redis as the message broker for background processing.`, code: `# Installation: pip install celery redis
+
+# celery.py (Django project config)
+from celery import Celery
+app = Celery('myproject')
+app.config_from_object('django.conf:settings', namespace='CELERY')
+app.autodiscover_tasks()
+
+# settings.py
+CELERY_BROKER_URL = 'redis://localhost:6379/0'
+CELERY_RESULT_BACKEND = 'redis://localhost:6379/0'
+
+# tasks.py — define tasks
+from celery import shared_task
+
+@shared_task
+def send_welcome_email(user_id):
+    user = User.objects.get(id=user_id)
+    # email sending logic here
+    return f"Email sent to {user.email}"
+
+@shared_task
+def generate_report(report_id):
+    # heavy processing — won't block web request
+    pass
+
+# views.py — calling tasks
+def register(request):
+    user = User.objects.create(...)
+    send_welcome_email.delay(user.id)  # runs in background!
+    return Response({"msg": "Registered!"})  # returns immediately
+
+# Run Celery worker:
+# celery -A myproject worker --loglevel=info` },
+      { q: "What is Redis and how did you use it?", priority: "high", a: `Redis is an in-memory data structure store used as database, cache, and message broker. At XYZ Company I used Redis to cache API responses, reducing latency by 40%.`, code: `# Django Redis Cache Setup
+# pip install django-redis
+
+# settings.py
+CACHES = {
+    "default": {
+        "BACKEND": "django_redis.cache.RedisCache",
+        "LOCATION": "redis://127.0.0.1:6379/1",
+        "OPTIONS": {
+            "CLIENT_CLASS": "django_redis.client.DefaultClient",
+        }
+    }
+}
+
+# Using cache in views
+from django.core.cache import cache
+
+def product_list(request):
+    cache_key = "all_products"
+    products = cache.get(cache_key)
+
+    if not products:
+        products = list(Product.objects.all().values())
+        cache.set(cache_key, products, timeout=300)  # cache 5 mins
+
+    return Response(products)
+
+# Direct Redis usage
+import redis
+r = redis.Redis(host='localhost', port=6379, db=0)
+r.set('user:1:name', 'Sam', ex=3600)  # expires in 1 hour
+name = r.get('user:1:name')` },
+      { q: "What is Django REST Framework?", priority: "high", a: `DRF (Django REST Framework) is a powerful toolkit for building Web APIs in Django. It provides serializers, viewsets, authentication, pagination, and more out of the box.`, code: `# Installation: pip install djangorestframework
+
+# settings.py
+INSTALLED_APPS = [
+    ...
+    'rest_framework',
+]
+
+REST_FRAMEWORK = {
+    'DEFAULT_AUTHENTICATION_CLASSES': [
+        'rest_framework_simplejwt.authentication.JWTAuthentication',
+    ],
+    'DEFAULT_PERMISSION_CLASSES': [
+        'rest_framework.permissions.IsAuthenticated',
+    ],
+    'DEFAULT_PAGINATION_CLASS': 'rest_framework.pagination.PageNumberPagination',
+    'PAGE_SIZE': 20
+}` },
+      { q: "What is serializer in DRF?", priority: "high", a: `Serializers convert complex data (model instances, querysets) to Python native datatypes that can be rendered to JSON/XML. They also handle deserialization — validating and parsing incoming data.`, code: `from rest_framework import serializers
+
+# ModelSerializer — auto-generates from model
+class ProductSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Product
+        fields = ['id', 'name', 'price', 'category']
+        read_only_fields = ['id']
+
+    def validate_price(self, value):
+        if value < 0:
+            raise serializers.ValidationError("Price cannot be negative")
+        return value
+
+# Usage in View
+def product_list(request):
+    products = Product.objects.all()
+    serializer = ProductSerializer(products, many=True)
+    return Response(serializer.data)
+
+def create_product(request):
+    serializer = ProductSerializer(data=request.data)
+    if serializer.is_valid():
+        serializer.save()
+        return Response(serializer.data, status=201)
+    return Response(serializer.errors, status=400)` },
+      { q: "What is ViewSet vs APIView in DRF?", priority: "high", a: `<strong>APIView</strong> — class-based view with explicit methods for each HTTP method. More control.
+<strong>ViewSet</strong> — combines multiple views into one class. Auto-generates routes. Less code.`, code: `# APIView — explicit, more control
+from rest_framework.views import APIView
+
+class ProductView(APIView):
+    def get(self, request):
+        products = Product.objects.all()
+        return Response(ProductSerializer(products, many=True).data)
+
+    def post(self, request):
+        serializer = ProductSerializer(data=request.data)
+        if serializer.is_valid():
+            serializer.save()
+            return Response(serializer.data, status=201)
+        return Response(serializer.errors, status=400)
+
+# ViewSet — less code, auto routing
+from rest_framework.viewsets import ModelViewSet
+
+class ProductViewSet(ModelViewSet):
+    queryset = Product.objects.all()
+    serializer_class = ProductSerializer
+    # Automatically handles: GET list, GET detail, POST, PUT, PATCH, DELETE
+
+# urls.py with ViewSet
+router = DefaultRouter()
+router.register('products', ProductViewSet)
+urlpatterns = router.urls` },
+      { q: "How do you implement JWT authentication in Django?", priority: "high", a: `JWT (JSON Web Token) is stateless authentication. Server generates a signed token on login, client sends it with each request in the Authorization header.`, code: `# pip install djangorestframework-simplejwt
+
+# settings.py
+REST_FRAMEWORK = {
+    'DEFAULT_AUTHENTICATION_CLASSES': [
+        'rest_framework_simplejwt.authentication.JWTAuthentication',
+    ],
+}
+
+# urls.py
+from rest_framework_simplejwt.views import (
+    TokenObtainPairView, TokenRefreshView
+)
+
+urlpatterns = [
+    path('api/token/', TokenObtainPairView.as_view()),
+    path('api/token/refresh/', TokenRefreshView.as_view()),
+]
+
+# Usage:
+# POST /api/token/
+# Body: {"username": "user", "password": "pass"}
+# Response: {"access": "...", "refresh": "..."}
+
+# Client sends: Authorization: Bearer <access_token>
+
+# Protected view
+from rest_framework.permissions import IsAuthenticated
+
+class ProfileView(APIView):
+    permission_classes = [IsAuthenticated]
+
+    def get(self, request):
+        return Response({'user': request.user.username})` },
+      { q: "What is throttling/rate limiting in DRF?", priority: "med", a: `Throttling controls the rate of API requests to prevent abuse. At XYZ Company I implemented custom middleware for rate limiting.`, code: `# settings.py
+REST_FRAMEWORK = {
+    'DEFAULT_THROTTLE_CLASSES': [
+        'rest_framework.throttling.AnonRateThrottle',
+        'rest_framework.throttling.UserRateThrottle'
+    ],
+    'DEFAULT_THROTTLE_RATES': {
+        'anon': '100/day',
+        'user': '1000/day'
+    }
+}
+
+# Per-view throttling
+from rest_framework.throttling import UserRateThrottle
+
+class BurstRateThrottle(UserRateThrottle):
+    scope = 'burst'
+
+class LoginView(APIView):
+    throttle_classes = [BurstRateThrottle]` },
+      { q: "How do you handle file uploads in Django?", priority: "med", a: `Django handles file uploads through FileField/ImageField in models and request.FILES in views.`, code: `# Model
+class Document(models.Model):
+    title = models.CharField(max_length=200)
+    file = models.FileField(upload_to='documents/')
+    image = models.ImageField(upload_to='images/')
+    uploaded_at = models.DateTimeField(auto_now_add=True)
+
+# settings.py
+MEDIA_URL = '/media/'
+MEDIA_ROOT = os.path.join(BASE_DIR, 'media')
+
+# DRF Serializer
+class DocumentSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Document
+        fields = ['id', 'title', 'file']
+
+# View
+class UploadView(APIView):
+    parser_classes = [MultiPartParser]
+
+    def post(self, request):
+        serializer = DocumentSerializer(data=request.data)
+        if serializer.is_valid():
+            serializer.save()
+            return Response(serializer.data, status=201)
+        return Response(serializer.errors, status=400)` },
+    ]
+  },
+  {
+    id: "api",
+    icon: "🔗",
+    title: "REST API & GraphQL",
+    questions: [
+      { q: "What are REST API principles?", priority: "high", a: `REST (Representational State Transfer) has 6 key principles:
+1. <strong>Client-Server</strong> — separation of UI and data storage
+2. <strong>Stateless</strong> — each request has all info needed, no server-side sessions
+3. <strong>Cacheable</strong> — responses should define if they're cacheable
+4. <strong>Uniform Interface</strong> — consistent URL structure and methods
+5. <strong>Layered System</strong> — client can't tell if it's connected directly to server
+6. <strong>Code on Demand (optional)</strong> — server can send executable code`, code: `# Good REST API design
+GET    /api/products/          # List all products
+GET    /api/products/{id}/     # Get specific product
+POST   /api/products/          # Create new product
+PUT    /api/products/{id}/     # Update entire product
+PATCH  /api/products/{id}/     # Partial update
+DELETE /api/products/{id}/     # Delete product
+
+# Nested resources
+GET    /api/categories/{id}/products/   # Products in a category` },
+      { q: "HTTP methods — GET, POST, PUT, PATCH, DELETE differences", priority: "high", a: `Each HTTP method has a specific purpose and characteristics:`, table: [
+        ["Method", "Purpose", "Idempotent?", "Request Body?"],
+        ["GET", "Retrieve data", "✅", "❌"],
+        ["POST", "Create new resource", "❌", "✅"],
+        ["PUT", "Replace entire resource", "✅", "✅"],
+        ["PATCH", "Partial update", "❌", "✅"],
+        ["DELETE", "Remove resource", "✅", "Optional"],
+      ], code: `# PATCH vs PUT example:
+# PUT — must send ALL fields
+PUT /products/1/
+{"name": "Phone", "price": 999, "stock": 50}  # Must send all
+
+# PATCH — send only changed fields
+PATCH /products/1/
+{"price": 899}  # Only what changed` },
+      { q: "What are HTTP status codes? (200, 201, 400, 401, 403, 404, 500)", priority: "high", a: `HTTP status codes indicate the result of the request:`, table: [
+        ["Code", "Meaning", "When to use"],
+        ["200", "OK", "Successful GET, PUT, PATCH"],
+        ["201", "Created", "Successful POST (resource created)"],
+        ["204", "No Content", "Successful DELETE"],
+        ["400", "Bad Request", "Invalid input/validation error"],
+        ["401", "Unauthorized", "Not authenticated (no/invalid token)"],
+        ["403", "Forbidden", "Authenticated but no permission"],
+        ["404", "Not Found", "Resource doesn't exist"],
+        ["429", "Too Many Requests", "Rate limit exceeded"],
+        ["500", "Internal Server Error", "Server-side error"],
+      ] },
+      { q: "REST vs GraphQL — when to use which?", priority: "high", a: `<strong>REST</strong> — multiple endpoints, fixed data structure, simpler to implement and cache.
+<strong>GraphQL</strong> — single endpoint, client requests exactly what it needs, avoids over/under-fetching.
+At XYZ Company I used both — REST for standard CRUD, GraphQL where frontend needed flexible data fetching.`, code: `# REST — fixed response
+GET /api/users/1/
+{
+    "id": 1, "name": "Sam", "email": "...",
+    "address": {...},  # you might not need this!
+    "phone": "..."     # or this!
+}
+
+# GraphQL — get exactly what you need
+query {
+    user(id: 1) {
+        name
+        email
+    }
+}
+# Response: {"user": {"name": "Sam", "email": "..."}}
+# No extra data!` },
+      { q: "What is API versioning?", priority: "med", a: `API versioning allows you to make breaking changes without affecting existing clients. Common approaches: URL versioning, Header versioning, Query param versioning.`, code: `# URL versioning (most common)
+GET /api/v1/products/
+GET /api/v2/products/  # new version with different response
+
+# Django URL config
+urlpatterns = [
+    path('api/v1/', include('api.v1.urls')),
+    path('api/v2/', include('api.v2.urls')),
+]
+
+# Header versioning
+GET /api/products/
+Accept: application/json; version=1.0
+
+# DRF versioning
+REST_FRAMEWORK = {
+    'DEFAULT_VERSIONING_CLASS': 'rest_framework.versioning.URLPathVersioning'
+}` },
+      { q: "What is pagination in APIs?", priority: "high", a: `Pagination splits large datasets into smaller pages to improve performance and user experience.`, code: `# DRF Pagination
+REST_FRAMEWORK = {
+    'DEFAULT_PAGINATION_CLASS': 'rest_framework.pagination.PageNumberPagination',
+    'PAGE_SIZE': 20
+}
+
+# Custom pagination
+class ProductPagination(PageNumberPagination):
+    page_size = 20
+    page_size_query_param = 'page_size'
+    max_page_size = 100
+
+# Response format:
+{
+    "count": 500,
+    "next": "http://api.example.com/products/?page=3",
+    "previous": "http://api.example.com/products/?page=1",
+    "results": [...]
+}
+
+# Usage: GET /api/products/?page=2&page_size=10` },
+      { q: "What is JWT? How does it work?", priority: "high", a: `JWT (JSON Web Token) is a self-contained token for stateless authentication. It has 3 parts separated by dots: Header.Payload.Signature. No server-side session needed.`, code: `# JWT Structure: Header.Payload.Signature
+
+# Header (base64)
+{"alg": "HS256", "typ": "JWT"}
+
+# Payload (base64)
+{
+    "user_id": 1,
+    "username": "sam",
+    "exp": 1234567890  # expiry
+}
+
+# Signature
+HMACSHA256(base64(header) + "." + base64(payload), secret_key)
+
+# Flow:
+# 1. User logs in with username/password
+# 2. Server verifies, generates JWT, sends to client
+# 3. Client stores JWT (localStorage/cookie)
+# 4. Client sends JWT in every request header
+#    Authorization: Bearer eyJhbGciOiJIUzI1NiJ9...
+# 5. Server verifies signature, extracts user info
+# 6. No DB lookup needed for auth!` },
+      { q: "What is OAuth2?", priority: "med", a: `OAuth2 is an authorization framework that allows third-party apps to access user data without exposing passwords. Used for "Login with Google/GitHub" type features.`, code: `# OAuth2 Flow (Authorization Code):
+# 1. User clicks "Login with Google"
+# 2. Redirect to Google's auth page
+# 3. User approves permissions
+# 4. Google sends authorization code to your callback URL
+# 5. Your server exchanges code for access token
+# 6. Use token to access Google APIs on user's behalf
+
+# Django OAuth with social-auth-app-django
+# pip install social-auth-app-django
+
+INSTALLED_APPS = ['social_django']
+AUTHENTICATION_BACKENDS = [
+    'social_core.backends.google.GoogleOAuth2',
+    'django.contrib.auth.backends.ModelBackend',
+]
+SOCIAL_AUTH_GOOGLE_OAUTH2_KEY = 'client_id'
+SOCIAL_AUTH_GOOGLE_OAUTH2_SECRET = 'client_secret'` },
+      { q: "How do you secure a REST API?", priority: "high", a: `API security involves multiple layers:
+1. Authentication (JWT/OAuth)
+2. Authorization (permissions)
+3. Rate limiting (throttling)
+4. HTTPS only
+5. Input validation
+6. CORS configuration
+7. Keep secrets in environment variables`, code: `# DRF Security Configuration
+REST_FRAMEWORK = {
+    'DEFAULT_AUTHENTICATION_CLASSES': [
+        'rest_framework_simplejwt.authentication.JWTAuthentication',
+    ],
+    'DEFAULT_PERMISSION_CLASSES': [
+        'rest_framework.permissions.IsAuthenticated',
+    ],
+    'DEFAULT_THROTTLE_RATES': {
+        'user': '1000/day',
+        'anon': '100/day',
+    }
+}
+
+# Custom permissions
+class IsOwnerOrAdmin(BasePermission):
+    def has_object_permission(self, request, view, obj):
+        return obj.owner == request.user or request.user.is_staff
+
+# Use HTTPS, store secrets in .env
+import os
+SECRET_KEY = os.environ.get('DJANGO_SECRET_KEY')` },
+      { q: "What is CORS and how to handle it in Django?", priority: "high", a: `CORS (Cross-Origin Resource Sharing) is a security feature that controls which domains can make requests to your API. Browsers block cross-origin requests by default.`, code: `# pip install django-cors-headers
+
+# settings.py
+INSTALLED_APPS = [
+    ...
+    'corsheaders',
+]
+
+MIDDLEWARE = [
+    'corsheaders.middleware.CorsMiddleware',  # Must be first!
+    ...
+]
+
+# Allow specific origins (production)
+CORS_ALLOWED_ORIGINS = [
+    "https://myapp.com",
+    "https://www.myapp.com",
+]
+
+# Allow all (development only!)
+CORS_ALLOW_ALL_ORIGINS = True
+
+# Allow specific headers and methods
+CORS_ALLOW_METHODS = ['GET', 'POST', 'PUT', 'PATCH', 'DELETE']
+CORS_ALLOW_CREDENTIALS = True` },
+    ]
+  },
+  {
+    id: "sql",
+    icon: "🗄️",
+    title: "SQL",
+    questions: [
+      { q: "Types of JOINs with examples", priority: "high", a: `JOINs combine rows from multiple tables based on a related column:`, code: `-- Sample tables:
+-- employees: id, name, dept_id, salary
+-- departments: id, name
+
+-- INNER JOIN — only matching rows from both tables
+SELECT e.name, d.name as dept
+FROM employees e
+INNER JOIN departments d ON e.dept_id = d.id;
+
+-- LEFT JOIN — all from left + matching from right (NULL if no match)
+SELECT e.name, d.name as dept
+FROM employees e
+LEFT JOIN departments d ON e.dept_id = d.id;
+
+-- RIGHT JOIN — all from right + matching from left
+SELECT e.name, d.name as dept
+FROM employees e
+RIGHT JOIN departments d ON e.dept_id = d.id;
+
+-- FULL OUTER JOIN — all rows from both (NULL where no match)
+SELECT e.name, d.name as dept
+FROM employees e
+FULL OUTER JOIN departments d ON e.dept_id = d.id;
+
+-- SELF JOIN — join table with itself
+SELECT e1.name as employee, e2.name as manager
+FROM employees e1
+LEFT JOIN employees e2 ON e1.manager_id = e2.id;` },
+      { q: "What is GROUP BY vs ORDER BY?", priority: "high", a: `<strong>GROUP BY</strong> — groups rows with same values into summary rows (used with aggregate functions).
+<strong>ORDER BY</strong> — sorts the result set in ascending (ASC) or descending (DESC) order.`, code: `-- GROUP BY — count employees per department
+SELECT dept_id, COUNT(*) as emp_count, AVG(salary) as avg_sal
+FROM employees
+GROUP BY dept_id;
+
+-- ORDER BY — sort by salary descending
+SELECT name, salary
+FROM employees
+ORDER BY salary DESC;
+
+-- Combined — grouped and sorted
+SELECT dept_id, COUNT(*) as count
+FROM employees
+GROUP BY dept_id
+ORDER BY count DESC;` },
+      { q: "Difference between WHERE and HAVING?", priority: "high", a: `<strong>WHERE</strong> — filters rows BEFORE grouping. Cannot use aggregate functions.
+<strong>HAVING</strong> — filters groups AFTER GROUP BY. Can use aggregate functions.`, code: `-- WHERE — filters individual rows before grouping
+SELECT dept_id, COUNT(*) as count
+FROM employees
+WHERE salary > 50000        -- filter rows first
+GROUP BY dept_id;
+
+-- HAVING — filters groups after aggregation
+SELECT dept_id, COUNT(*) as count
+FROM employees
+GROUP BY dept_id
+HAVING COUNT(*) > 5;        -- filter groups
+
+-- Combined
+SELECT dept_id, AVG(salary) as avg_sal
+FROM employees
+WHERE is_active = true       -- filter rows
+GROUP BY dept_id
+HAVING AVG(salary) > 60000;  -- filter groups` },
+      { q: "What is DISTINCT?", priority: "high", a: `<span class="highlight">DISTINCT</span> removes duplicate rows from the result set.`, code: `-- Without DISTINCT — shows duplicates
+SELECT department FROM employees;
+-- IT, IT, HR, HR, IT, Finance
+
+-- With DISTINCT — unique values only
+SELECT DISTINCT department FROM employees;
+-- IT, HR, Finance
+
+-- DISTINCT with COUNT
+SELECT COUNT(DISTINCT department) FROM employees;  -- 3
+
+-- DISTINCT on multiple columns
+SELECT DISTINCT first_name, last_name FROM employees;` },
+      { q: "What is UNION vs UNION ALL?", priority: "high", a: `<strong>UNION</strong> — combines results of two queries and removes duplicates.
+<strong>UNION ALL</strong> — combines results and keeps ALL rows including duplicates. Faster.`, code: `-- UNION — removes duplicates
+SELECT name FROM employees_2023
+UNION
+SELECT name FROM employees_2024;
+
+-- UNION ALL — keeps duplicates, faster
+SELECT name FROM employees_2023
+UNION ALL
+SELECT name FROM employees_2024;
+
+-- Rules: same number of columns, compatible data types` },
+      { q: "Find second highest salary", priority: "high", a: "Classic interview question! Multiple approaches:", code: `-- Method 1: Subquery (most common)
+SELECT MAX(salary)
+FROM employees
+WHERE salary < (SELECT MAX(salary) FROM employees);
+
+-- Method 2: LIMIT with OFFSET
+SELECT DISTINCT salary
+FROM employees
+ORDER BY salary DESC
+LIMIT 1 OFFSET 1;
+
+-- Method 3: Dense Rank (find Nth highest)
+SELECT salary FROM (
+    SELECT salary,
+           DENSE_RANK() OVER (ORDER BY salary DESC) as rnk
+    FROM employees
+) ranked
+WHERE rnk = 2;` },
+      { q: "Find duplicate records in a table", priority: "high", a: "Find records where a value appears more than once.", code: `-- Find duplicate emails
+SELECT email, COUNT(*) as count
+FROM employees
+GROUP BY email
+HAVING COUNT(*) > 1;
+
+-- Find all rows that are duplicates (with full row)
+SELECT *
+FROM employees
+WHERE email IN (
+    SELECT email
+    FROM employees
+    GROUP BY email
+    HAVING COUNT(*) > 1
+);` },
+      { q: "Delete duplicate records keeping one", priority: "med", a: "Delete duplicates but keep one occurrence (usually the one with smallest/largest id).", code: `-- PostgreSQL / Most databases
+DELETE FROM employees
+WHERE id NOT IN (
+    SELECT MIN(id)
+    FROM employees
+    GROUP BY email
+);
+
+-- Alternative with CTE
+WITH duplicates AS (
+    SELECT id,
+           ROW_NUMBER() OVER (PARTITION BY email ORDER BY id) as rn
+    FROM employees
+)
+DELETE FROM employees
+WHERE id IN (SELECT id FROM duplicates WHERE rn > 1);` },
+      { q: "Find employees with salary greater than average", priority: "high", a: "Use a subquery to compare each salary against the average.", code: `-- Using subquery
+SELECT name, salary
+FROM employees
+WHERE salary > (SELECT AVG(salary) FROM employees)
+ORDER BY salary DESC;
+
+-- Using window function (more efficient)
+SELECT name, salary
+FROM (
+    SELECT name, salary, AVG(salary) OVER() as avg_sal
+    FROM employees
+) t
+WHERE salary > avg_sal;` },
+      { q: "Get top 3 salaries from each department", priority: "high", a: "Use window function DENSE_RANK() to rank within each department.", code: `SELECT dept_id, name, salary
+FROM (
+    SELECT dept_id, name, salary,
+           DENSE_RANK() OVER (
+               PARTITION BY dept_id
+               ORDER BY salary DESC
+           ) as rank
+    FROM employees
+) ranked
+WHERE rank <= 3;` },
+      { q: "What are window functions? (RANK, ROW_NUMBER, DENSE_RANK)", priority: "high", a: `Window functions perform calculations across related rows without collapsing them into groups. Unlike GROUP BY, original rows are preserved.`, code: `-- ROW_NUMBER — unique sequential number (1,2,3,4...)
+SELECT name, salary,
+    ROW_NUMBER() OVER (ORDER BY salary DESC) as row_num
+FROM employees;
+
+-- RANK — same rank for ties, skips numbers (1,1,3...)
+SELECT name, salary,
+    RANK() OVER (ORDER BY salary DESC) as rank
+FROM employees;
+
+-- DENSE_RANK — same rank for ties, NO skips (1,1,2...)
+SELECT name, salary,
+    DENSE_RANK() OVER (ORDER BY salary DESC) as dense_rank
+FROM employees;
+
+-- PARTITION BY — reset rank for each group
+SELECT dept, name, salary,
+    RANK() OVER (PARTITION BY dept ORDER BY salary DESC) as dept_rank
+FROM employees;` },
+      { q: "What is indexing? When to use it?", priority: "high", a: `An index is a data structure that speeds up data retrieval at the cost of storage and slower writes. Like a book's index — helps find data faster without scanning the whole table.
+At XYZ Company, adding indexes on frequently filtered columns gave us 40% performance improvement.`, code: `-- Create index
+CREATE INDEX idx_employee_email ON employees(email);
+
+-- Composite index (for queries filtering on multiple columns)
+CREATE INDEX idx_emp_dept_salary ON employees(dept_id, salary);
+
+-- Unique index (also enforces uniqueness)
+CREATE UNIQUE INDEX idx_emp_email_unique ON employees(email);
+
+-- Check if index is being used
+EXPLAIN ANALYZE SELECT * FROM employees WHERE email = 'test@test.com';
+
+-- When to use indexes:
+-- ✅ Columns frequently used in WHERE clauses
+-- ✅ Columns used in JOIN conditions
+-- ✅ Columns used in ORDER BY
+-- ❌ Small tables
+-- ❌ Columns rarely used in queries
+-- ❌ Columns with low cardinality (like boolean)` },
+      { q: "What is a view in SQL?", priority: "med", a: `A view is a virtual table based on a SQL query. It simplifies complex queries, provides security (hide sensitive columns), and creates reusable query logic.`, code: `-- Create a view
+CREATE VIEW active_employees AS
+SELECT id, name, email, dept_id
+FROM employees
+WHERE is_active = TRUE
+AND hire_date > '2020-01-01';
+
+-- Use view like a table
+SELECT * FROM active_employees WHERE dept_id = 5;
+
+-- Materialized view (stores results physically — faster reads)
+CREATE MATERIALIZED VIEW sales_summary AS
+SELECT date, SUM(amount) as total
+FROM sales
+GROUP BY date;
+
+-- Refresh materialized view
+REFRESH MATERIALIZED VIEW sales_summary;` },
+      { q: "What is a stored procedure?", priority: "med", a: `A stored procedure is a prepared SQL code saved in the database. Executed like a function. Reduces network traffic, promotes code reuse.`, code: `-- PostgreSQL stored procedure
+CREATE OR REPLACE PROCEDURE update_salary(
+    emp_id INTEGER,
+    new_salary DECIMAL
+)
+LANGUAGE plpgsql
+AS $$
+BEGIN
+    UPDATE employees SET salary = new_salary WHERE id = emp_id;
+    INSERT INTO salary_audit(emp_id, new_salary, changed_at)
+    VALUES (emp_id, new_salary, NOW());
+    COMMIT;
+END;
+$$;
+
+-- Call it
+CALL update_salary(1, 75000);` },
+      { q: "DELETE vs TRUNCATE vs DROP", priority: "high", a: `These three commands remove data but with important differences:`, table: [
+        ["Command", "What it does", "WHERE clause?", "Rollback?", "Speed"],
+        ["DELETE", "Removes specific rows", "✅", "✅", "Slow"],
+        ["TRUNCATE", "Removes ALL rows", "❌", "❌", "Fast"],
+        ["DROP", "Removes entire table + data", "❌", "❌", "Fast"],
+      ], code: `-- DELETE — removes specific rows, can rollback
+DELETE FROM employees WHERE is_active = FALSE;
+
+-- TRUNCATE — removes ALL rows, cannot rollback, resets auto-increment
+TRUNCATE TABLE employees;
+
+-- DROP — removes the table completely
+DROP TABLE employees;
+DROP TABLE IF EXISTS employees;  -- safe version` },
+      { q: "What is EXPLAIN ANALYZE in PostgreSQL?", priority: "high", a: `<span class="highlight">EXPLAIN ANALYZE</span> shows the query execution plan and actual runtime statistics. Used to identify slow queries and optimize them.`, code: `-- See query plan
+EXPLAIN SELECT * FROM employees WHERE email = 'test@test.com';
+
+-- EXPLAIN ANALYZE — actually runs query and shows real times
+EXPLAIN ANALYZE SELECT * FROM employees WHERE email = 'test@test.com';
+
+-- Output tells you:
+-- Seq Scan = slow (scanning whole table)
+-- Index Scan = fast (using index)
+-- Cost estimation
+-- Actual rows vs estimated rows
+-- Execution time
+
+-- At XYZ Company: used this to identify missing indexes` },
+      { q: "What are PostgreSQL triggers? (You used this)", priority: "high", a: `Triggers are functions that automatically execute when INSERT, UPDATE, or DELETE happens on a table. At XYZ Company I used triggers for real-time analytics data capture in the recommendation engine.`, code: `-- Create trigger function
+CREATE OR REPLACE FUNCTION log_product_view()
+RETURNS TRIGGER AS $$
+BEGIN
+    INSERT INTO analytics(user_id, product_id, event, created_at)
+    VALUES (NEW.user_id, NEW.product_id, 'view', NOW());
+    RETURN NEW;
+END;
+$$ LANGUAGE plpgsql;
+
+-- Create trigger
+CREATE TRIGGER product_view_trigger
+AFTER INSERT ON product_views
+FOR EACH ROW
+EXECUTE FUNCTION log_product_view();
+
+-- Types of triggers:
+-- BEFORE INSERT/UPDATE/DELETE
+-- AFTER INSERT/UPDATE/DELETE
+-- INSTEAD OF (for views)` },
+      { q: "What is JSONB in PostgreSQL?", priority: "med", a: `JSONB (JSON Binary) stores JSON data in a decomposed binary format. It's faster to query than JSON because it's indexed. Useful for flexible/dynamic data.`, code: `-- Create table with JSONB
+CREATE TABLE products (
+    id SERIAL PRIMARY KEY,
+    name VARCHAR(200),
+    attributes JSONB  -- flexible attributes
+);
+
+-- Insert JSON data
+INSERT INTO products (name, attributes)
+VALUES ('Laptop', '{"brand": "Dell", "ram": 16, "storage": 512}');
+
+-- Query JSONB
+SELECT name, attributes->>'brand' as brand
+FROM products
+WHERE attributes->>'brand' = 'Dell';
+
+-- Query nested
+SELECT attributes->'specs'->>'cpu' FROM products;
+
+-- Index on JSONB
+CREATE INDEX idx_product_attrs ON products USING gin(attributes);` },
+      { q: "What is connection pooling?", priority: "med", a: `Connection pooling maintains a cache of database connections so they can be reused. Creating new DB connections is expensive. Pooling significantly improves performance.`, code: `# PostgreSQL with pgBouncer or Django's built-in pooling
+
+# settings.py with connection pooling (django-db-geventpool or similar)
+DATABASES = {
+    'default': {
+        'ENGINE': 'django.db.backends.postgresql',
+        'NAME': 'mydb',
+        'HOST': 'localhost',
+        'CONN_MAX_AGE': 60,  # reuse connection for 60 seconds
+    }
+}
+
+# With PgBouncer (external connection pooler):
+# App -> PgBouncer (pool manager) -> PostgreSQL
+# PgBouncer maintains 20 actual connections
+# but can handle 1000+ concurrent app requests` },
+      { q: "How do you optimize a slow SQL query?", priority: "high", a: `Query optimization techniques I've used at XYZ Company:
+1. Use EXPLAIN ANALYZE to find bottlenecks
+2. Add appropriate indexes on filtered/joined columns
+3. Avoid SELECT * — specify only needed columns
+4. Avoid N+1 queries — use JOINs instead
+5. Use pagination — LIMIT/OFFSET
+6. Avoid functions on indexed columns in WHERE
+7. Use query caching (Redis)`, code: `-- BAD: Function on indexed column (can't use index)
+SELECT * FROM employees WHERE LOWER(email) = 'test@example.com';
+
+-- GOOD: Use functional index or store lowercase
+SELECT * FROM employees WHERE email = 'test@example.com';
+
+-- BAD: SELECT *
+SELECT * FROM large_table WHERE status = 'active';
+
+-- GOOD: Only needed columns
+SELECT id, name, email FROM large_table WHERE status = 'active';
+
+-- Check slow queries in PostgreSQL
+SELECT query, mean_exec_time, calls
+FROM pg_stat_statements
+ORDER BY mean_exec_time DESC
+LIMIT 10;` },
+    ]
+  },
+  {
+    id: "aws",
+    icon: "☁️",
+    title: "AWS & DevOps",
+    questions: [
+      { q: "What AWS services have you used? (EC2, S3, Lambda)", priority: "high", a: `At XYZ Company I worked with several AWS services:
+• <strong>EC2</strong> — virtual servers for hosting Django applications
+• <strong>S3</strong> — object storage for static files, media uploads, and backups
+• <strong>Lambda</strong> — serverless functions for event-driven tasks
+• <strong>RDS</strong> — managed PostgreSQL database
+• <strong>CloudWatch</strong> — monitoring and logging`, code: `# Django with AWS S3 for media files
+# pip install boto3 django-storages
+
+# settings.py
+AWS_ACCESS_KEY_ID = os.environ.get('AWS_ACCESS_KEY_ID')
+AWS_SECRET_ACCESS_KEY = os.environ.get('AWS_SECRET_ACCESS_KEY')
+AWS_STORAGE_BUCKET_NAME = 'my-bucket'
+AWS_S3_REGION_NAME = 'us-east-1'
+
+DEFAULT_FILE_STORAGE = 'storages.backends.s3boto3.S3Boto3Storage'
+STATICFILES_STORAGE = 'storages.backends.s3boto3.S3StaticStorage'` },
+      { q: "What is EC2? How did you deploy on it?", priority: "high", a: `EC2 (Elastic Compute Cloud) is a virtual server in the cloud. You choose OS, CPU, memory, and storage. At XYZ Company I deployed Django apps on EC2 with Nginx + Gunicorn.`, code: `# Typical Django deployment on EC2:
+
+# 1. Launch EC2 instance (Ubuntu 22.04)
+# 2. Install dependencies
+sudo apt update
+sudo apt install python3-pip nginx postgresql
+
+# 3. Clone project and install requirements
+git clone <repo>
+pip install -r requirements.txt
+
+# 4. Configure Gunicorn
+gunicorn --workers 3 --bind 0.0.0.0:8000 myproject.wsgi
+
+# 5. Nginx config (/etc/nginx/sites-available/myproject)
+server {
+    listen 80;
+    server_name myapp.com;
+
+    location / {
+        proxy_pass http://127.0.0.1:8000;
+    }
+
+    location /static/ {
+        alias /var/www/myproject/static/;
+    }
+}
+
+# 6. Use systemd to keep Gunicorn running
+# 7. Set up SSL with Let's Encrypt` },
+      { q: "What is S3? How did you use it?", priority: "high", a: `S3 (Simple Storage Service) is AWS's object storage service. Infinitely scalable, highly durable (99.999999999%). At XYZ Company I used it for media file uploads, static assets, and data exports.`, code: `import boto3
+
+# S3 operations
+s3 = boto3.client('s3',
+    aws_access_key_id='...',
+    aws_secret_access_key='...',
+    region_name='us-east-1'
+)
+
+# Upload file
+s3.upload_file('local_file.pdf', 'my-bucket', 'uploads/file.pdf')
+
+# Download file
+s3.download_file('my-bucket', 'uploads/file.pdf', 'local_file.pdf')
+
+# Generate presigned URL (temporary access)
+url = s3.generate_presigned_url(
+    'get_object',
+    Params={'Bucket': 'my-bucket', 'Key': 'uploads/file.pdf'},
+    ExpiresIn=3600  # 1 hour
+)
+
+# List objects
+response = s3.list_objects_v2(Bucket='my-bucket', Prefix='uploads/')` },
+      { q: "What is AWS Lambda?", priority: "med", a: `Lambda is a serverless compute service. You upload code, AWS runs it in response to events. No server management. Pay only for compute time used.`, code: `# Lambda function example
+import json
+
+def lambda_handler(event, context):
+    """
+    Triggered by API Gateway, S3 events, SQS, etc.
+    """
+    # Process the event
+    body = json.loads(event.get('body', '{}'))
+    user_id = body.get('user_id')
+
+    # Do some processing
+    result = process_data(user_id)
+
+    return {
+        'statusCode': 200,
+        'headers': {'Content-Type': 'application/json'},
+        'body': json.dumps({'result': result})
+    }
+
+# Use cases:
+# - Image processing when uploaded to S3
+# - Sending emails/notifications
+# - Data transformation
+# - Scheduled tasks (cron jobs)
+# - API backends` },
+      { q: "What is the difference between SQL and NoSQL?", priority: "high", a: `Two different database paradigms:`, table: [
+        ["Feature", "SQL (PostgreSQL)", "NoSQL (MongoDB/Redis)"],
+        ["Structure", "Fixed schema, tables", "Flexible/schemaless"],
+        ["Relationships", "JOINs, foreign keys", "Embedded documents"],
+        ["ACID", "✅ Full ACID", "Varies"],
+        ["Scaling", "Vertical (scale up)", "Horizontal (scale out)"],
+        ["Best for", "Structured data, relations", "Flexible/unstructured data"],
+      ], code: `# SQL (PostgreSQL) — structured
+CREATE TABLE users (
+    id SERIAL PRIMARY KEY,
+    name VARCHAR(100),
+    email VARCHAR(255) UNIQUE
+);
+
+# NoSQL (MongoDB) — flexible
+{
+    "_id": "abc123",
+    "name": "Sam",
+    "email": "...",
+    "addresses": [  # embedded array
+        {"city": "Ahmedabad", "type": "home"},
+        {"city": "Mumbai", "type": "office"}
+    ]
+}` },
+      { q: "What is Docker? (Study basics — recurring gap)", priority: "high", a: `Docker is a platform for containerizing applications. A container packages your app with all its dependencies, ensuring it runs the same everywhere — your laptop, staging, production.`, code: `# Dockerfile — instructions to build image
+FROM python:3.11-slim
+
+WORKDIR /app
+COPY requirements.txt .
+RUN pip install -r requirements.txt
+
+COPY . .
+EXPOSE 8000
+CMD ["gunicorn", "--bind", "0.0.0.0:8000", "myproject.wsgi"]
+
+# Build image
+docker build -t myapp .
+
+# Run container
+docker run -p 8000:8000 myapp
+
+# docker-compose.yml — multi-container setup
+version: '3.8'
+services:
+  web:
+    build: .
+    ports:
+      - "8000:8000"
+    depends_on:
+      - db
+    environment:
+      - DATABASE_URL=postgresql://user:pass@db:5432/mydb
+
+  db:
+    image: postgres:14
+    environment:
+      POSTGRES_PASSWORD: pass
+
+# Run all services
+docker-compose up` },
+      { q: "What is CI/CD?", priority: "med", a: `CI/CD (Continuous Integration/Continuous Deployment) automates the process of testing and deploying code:
+• <strong>CI</strong> — automatically run tests when code is pushed
+• <strong>CD</strong> — automatically deploy if tests pass`, code: `# GitHub Actions CI/CD example
+# .github/workflows/deploy.yml
+
+name: Deploy Django App
+
+on:
+  push:
+    branches: [main]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+      - name: Set up Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.11'
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+      - name: Run tests
+        run: python manage.py test
+
+  deploy:
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - name: Deploy to EC2
+        run: |
+          ssh user@server 'cd /app && git pull && restart'` },
+      { q: "What is Git branching strategy?", priority: "high", a: `Common branching strategies used in professional teams:
+• <strong>main/master</strong> — production-ready code only
+• <strong>develop</strong> — integration branch for features
+• <strong>feature/xxx</strong> — individual feature branches
+• <strong>hotfix/xxx</strong> — urgent production fixes`, code: `# GitFlow workflow
+git checkout -b feature/user-authentication  # create feature branch
+# ... code, commit ...
+git checkout develop
+git merge feature/user-authentication  # merge to develop
+git push origin develop
+
+# After testing, merge to main
+git checkout main
+git merge develop
+git tag v1.2.0  # tag the release
+
+# Hotfix
+git checkout -b hotfix/payment-bug main
+# ... fix ...
+git checkout main
+git merge hotfix/payment-bug
+git checkout develop
+git merge hotfix/payment-bug` },
+      { q: "What is the difference between git merge and git rebase?", priority: "med", a: `<strong>git merge</strong> — combines branches, creates a merge commit, preserves history.
+<strong>git rebase</strong> — moves commits to tip of another branch, creates linear history (cleaner log).`, code: `# git merge — preserves history with merge commit
+git checkout main
+git merge feature-branch
+# Creates: A-B-C-M (M is merge commit)
+
+# git rebase — rewrites history, linear
+git checkout feature-branch
+git rebase main
+# Creates: A-B-C-D'-E' (commits replayed on top of main)
+
+# When to use:
+# merge — for public/shared branches (preserves history)
+# rebase — for local feature branches before PR (cleaner history)
+
+# Interactive rebase — squash commits
+git rebase -i HEAD~3  # squash last 3 commits` },
+      { q: "How do you handle environment variables securely?", priority: "high", a: `Never hardcode secrets. Use environment variables and .env files — never commit them to Git.`, code: `# .env file (never commit this!)
+SECRET_KEY=your-secret-key-here
+DATABASE_URL=postgresql://user:pass@localhost/mydb
+AWS_ACCESS_KEY_ID=AKIAIOSFODNN7EXAMPLE
+REDIS_URL=redis://localhost:6379/0
+
+# .gitignore
+.env
+*.env
+.env.*
+
+# settings.py — load from environment
+import os
+from dotenv import load_dotenv
+load_dotenv()
+
+SECRET_KEY = os.environ.get('SECRET_KEY')
+DATABASE_URL = os.environ.get('DATABASE_URL')
+
+# On AWS EC2 — set as system environment variables
+# or use AWS Secrets Manager for production secrets` },
+    ]
+  },
+  {
+    id: "aiml",
+    icon: "🤖",
+    title: "AI/ML — Your Projects",
+    questions: [
+      { q: "What is collaborative filtering? How did you implement it?", priority: "high", a: `Collaborative filtering recommends items based on what similar users liked. Two types:
+• <strong>User-based</strong> — find similar users, recommend what they liked
+• <strong>Item-based</strong> — find similar items to what user already liked
+I used this in the E-commerce Recommendation Engine at XYZ Company.`, code: `# Simplified collaborative filtering
+import numpy as np
+from sklearn.metrics.pairwise import cosine_similarity
+
+# User-item matrix (rows=users, cols=products, values=ratings)
+user_item_matrix = np.array([
+    [5, 3, 0, 1],  # User 1's ratings
+    [4, 0, 4, 1],  # User 2's ratings
+    [1, 1, 0, 5],  # User 3's ratings
+    [1, 0, 5, 4],  # User 4's ratings
+])
+
+# Calculate user similarity using cosine similarity
+user_similarity = cosine_similarity(user_item_matrix)
+
+# For User 1 — find most similar users
+# Then recommend products they rated highly but User 1 hasn't seen
+
+# In production I used:
+# - pandas for data processing
+# - scikit-learn for similarity calculations
+# - Redis to cache recommendations
+# - PostgreSQL triggers to capture new interactions
+# Result: 30% improvement in user engagement` },
+      { q: "What is RAG (Retrieval Augmented Generation)?", priority: "high", a: `RAG (Retrieval Augmented Generation) enhances LLM responses by retrieving relevant documents from a knowledge base and providing them as context. This gives more accurate, up-to-date answers than LLMs alone.`, code: `# RAG Pipeline (my chatbot project)
+
+# Step 1: Indexing (done once)
+# - Chunk documents into smaller pieces
+# - Convert chunks to vector embeddings using embedding model
+# - Store embeddings in vector database (Pinecone/Chroma/FAISS)
+
+# Step 2: Query (at runtime)
+# 1. User asks a question
+# 2. Convert question to embedding
+# 3. Search vector DB for similar chunks (semantic search)
+# 4. Retrieve top-K relevant chunks
+# 5. Pass question + chunks to LLM as context
+# 6. LLM generates answer based on retrieved context
+
+# Simple Python implementation
+from langchain.embeddings import OpenAIEmbeddings
+from langchain.vectorstores import Chroma
+from langchain.llms import OpenAI
+from langchain.chains import RetrievalQA
+
+# Create vector store
+embeddings = OpenAIEmbeddings()
+vectorstore = Chroma.from_documents(documents, embeddings)
+
+# Create RAG chain
+qa_chain = RetrievalQA.from_chain_type(
+    llm=OpenAI(),
+    retriever=vectorstore.as_retriever(search_kwargs={"k": 3})
+)
+
+answer = qa_chain.run("What is our refund policy?")` },
+      { q: "What is a vector database?", priority: "med", a: `A vector database stores data as high-dimensional vectors (embeddings). Enables semantic search — finding similar content based on meaning, not just exact keyword matches.`, code: `# Why vector databases?
+# Traditional DB: exact match search
+SELECT * FROM docs WHERE content LIKE '%refund%'
+
+# Vector DB: semantic similarity search
+# "money back" matches "refund policy" even without exact words!
+
+# How it works:
+# 1. Text → Embedding model → Vector (e.g., [0.23, -0.45, 0.78, ...])
+# 2. Store vectors in vector DB
+# 3. Query → embedding → search for nearest vectors
+# 4. Return semantically similar documents
+
+# Popular vector databases:
+# - Pinecone (cloud, managed)
+# - Chroma (local, open-source) — I use this
+# - FAISS (Facebook, in-memory)
+# - Weaviate
+# - pgvector (PostgreSQL extension)
+
+# Simple Chroma example
+import chromadb
+client = chromadb.Client()
+collection = client.create_collection("my_docs")
+
+collection.add(
+    documents=["Refund policy is 30 days", "We offer free shipping"],
+    ids=["doc1", "doc2"]
+)
+
+results = collection.query(query_texts=["money back guarantee"], n_results=1)` },
+      { q: "How does your recommendation system work end to end?", priority: "high", a: `My E-commerce Recommendation Engine at XYZ Company — end to end architecture:
+1. User browses/purchases products → PostgreSQL triggers capture events → analytics table
+2. Celery periodic task processes new interactions every hour
+3. Collaborative filtering algorithm computes user similarity matrices
+4. Top recommendations computed for each user
+5. Recommendations cached in Redis (key: user:{id}:recommendations)
+6. GraphQL API serves recommendations — checks Redis first, falls back to DB
+7. Redis cache invalidated when user makes new purchase`, code: `# End-to-end flow
+
+# 1. Capture user events (PostgreSQL trigger)
+CREATE TRIGGER capture_product_view
+AFTER INSERT ON product_views
+FOR EACH ROW EXECUTE FUNCTION log_to_analytics();
+
+# 2. Celery task — compute recommendations
+@periodic_task(run_every=crontab(minute=0, hour='*/1'))
+def compute_recommendations():
+    users = User.objects.all()
+    for user in users:
+        recs = collaborative_filter(user.id)
+        cache.set(f"user:{user.id}:recs", recs, timeout=3600)
+
+# 3. GraphQL API serve recommendations
+class Query(graphene.ObjectType):
+    recommendations = graphene.List(ProductType)
+
+    def resolve_recommendations(root, info):
+        user_id = info.context.user.id
+        cached = cache.get(f"user:{user_id}:recs")
+        if cached:
+            return cached  # Redis hit!
+        return compute_and_cache(user_id)  # Cache miss
+
+# Results: 30% engagement improvement, 40% latency reduction with Redis` },
+      { q: "What is the difference between supervised and unsupervised learning?", priority: "med", a: `<strong>Supervised</strong> — trained on labeled data. Model learns to predict output from input.
+<strong>Unsupervised</strong> — trained on unlabeled data. Model finds patterns/structure on its own.`, code: `# SUPERVISED LEARNING — labeled data
+# Examples: Classification, Regression
+
+from sklearn.linear_model import LinearRegression
+from sklearn.ensemble import RandomForestClassifier
+
+# Regression (predict continuous value)
+model = LinearRegression()
+model.fit(X_train, y_train)   # y_train = actual prices
+predictions = model.predict(X_test)
+
+# Classification (predict category)
+clf = RandomForestClassifier()
+clf.fit(X_train, y_train)     # y_train = labels (0/1, spam/not-spam)
+predictions = clf.predict(X_test)
+
+# UNSUPERVISED LEARNING — no labels
+# Examples: Clustering, Dimensionality Reduction
+
+from sklearn.cluster import KMeans
+from sklearn.decomposition import PCA
+
+# Clustering — group similar data
+kmeans = KMeans(n_clusters=3)
+clusters = kmeans.fit_predict(X)  # no y needed!
+
+# In my recommendation engine:
+# Collaborative filtering = unsupervised-like (finds patterns in user behavior)` },
+    ]
+  },
+  {
+    id: "hr",
+    icon: "💼",
+    title: "HR & Behavioral",
+    questions: [
+      { q: "Tell me about yourself", priority: "high", a: `This is always the first question. Keep it professional, relevant, and around 90 seconds. Structure: Current role → Key achievements → Relevant skills → Why the Company.`, code: `// Your perfect answer:
+"I'm Sam, a Backend Engineer with 3+ years of experience
+at XYZ Company in Ahmedabad.
+
+I specialize in building scalable REST and GraphQL APIs using
+Django and Python. In my time at XYZ Company, I've built backend
+systems handling 10,000+ daily requests, improved API response
+times by 35% using Redis caching and PostgreSQL optimization,
+and implemented asynchronous task processing with Celery that
+significantly improved system scalability.
+
+I also have exposure to AI/ML — I built a recommendation engine
+using collaborative filtering that improved engagement by 30%,
+and I'm currently developing a RAG-based AI chatbot.
+
+I'm now looking to grow in a data and AI-driven environment,
+and the Company's focus on AI solutions and diverse client projects
+aligns perfectly with where I want to take my career."` },
+      { q: "Why are you leaving XYZ Company?", priority: "high", a: `Always frame it positively. Never speak negatively about your employer. Focus on what you're moving TOWARDS, not what you're running from.`, code: `// Good answer:
+"I've had a great experience at XYZ Company and I'm proud of what
+I've built there — scalable APIs, the recommendation system, and
+improving performance significantly.
+
+However, I'm at a point in my career where I want to work on
+AI and data-driven products at scale, with exposure to diverse
+industries and clients. the Company's work at the intersection of
+AI, data science, and cloud consulting is exactly the direction
+I want to grow in.
+
+It's less about leaving and more about the right next step for
+my professional growth."` },
+      { q: "Why do you want to join the Company?", priority: "high", a: `Research the company and give specific reasons. Show you know what they do.`, code: `// Your answer:
+"the Company works at the intersection of AI, data, and cloud —
+exactly where the industry is heading and where I've been
+building expertise.
+
+A few specific reasons:
+1. Your AWS partnership and AI-first approach — I've been
+   building AI-ready backends and this is a natural fit
+2. The diverse client base means exposure to different industries
+   and complex problems — I thrive in that environment
+3. The remote-first culture with international clients aligns
+   with how I want to work
+4. The Full Stack Python/Django role matches my core skills
+   perfectly — I can add value from day one
+
+I'm also impressed by your growth from 0 to 175K LinkedIn
+followers — it shows strong brand building which indicates
+a thriving organization."` },
+      { q: "Where do you see yourself in 2 years?", priority: "high", a: `Show ambition but be realistic. Align your goals with the company's growth.`, code: `// Your answer:
+"In 2 years, I see myself having grown into a Senior Backend
+Engineer role at the Company.
+
+More specifically, I want to:
+- Lead backend architecture decisions for client projects
+- Build expertise in AI-integrated systems — the RAG chatbot
+  I'm building now is just the beginning
+- Mentor junior developers and contribute to code quality
+  standards
+- Potentially take ownership of a complete product stream
+
+I believe the Company's diverse client projects will accelerate
+this growth significantly compared to working on a single product."` },
+      { q: "What is your biggest achievement at work?", priority: "high", a: `Use the STAR method: Situation, Task, Action, Result. Quantify results.`, code: `// Your answer:
+"My biggest achievement at XYZ Company was building the
+E-commerce Analytics & Recommendation Engine.
+
+SITUATION: The client's product discovery was poor —
+users couldn't find relevant products, leading to low engagement.
+
+TASK: Build a recommendation system from scratch that could
+analyze user behavior and serve personalized suggestions.
+
+ACTION: I designed and built the complete system:
+- PostgreSQL triggers for real-time event capture
+- Collaborative filtering algorithm using Scikit-learn
+- Redis caching for sub-100ms response times
+- REST and GraphQL APIs for flexible data serving
+- Celery for background computation
+
+RESULT: 30% improvement in user engagement and 40% reduction
+in API latency. The client extended the project scope based
+on these results.
+
+This taught me how to own an end-to-end technical solution
+and deliver measurable business impact."` },
+      { q: "Tell me about a challenge you faced and how you solved it", priority: "high", a: `Show problem-solving skills and resilience. Use a real technical challenge.`, code: `// Your answer:
+"One significant challenge was when our API started throwing
+timeouts under high load — around 10,000+ daily requests.
+
+The issue was N+1 query problem in our Django views — for
+each order, we were making separate DB queries for customer
+and product data.
+
+I diagnosed it using Django Debug Toolbar and EXPLAIN ANALYZE
+in PostgreSQL. Then I:
+1. Replaced multiple queries with select_related/prefetch_related
+2. Added database indexes on frequently filtered columns
+3. Implemented Redis caching for expensive computations
+4. Used Celery to move heavy processing to background tasks
+
+The result was a 35% improvement in response time and the
+system handled the load without any timeouts.
+
+This taught me the importance of profiling before optimizing —
+I could have wasted time in the wrong places."` },
+      { q: "How do you handle tight deadlines?", priority: "med", a: `Show that you're organized, communicative, and don't sacrifice quality recklessly.`, code: `// Your answer:
+"I've had several tight deadline situations at XYZ Company,
+especially with client-facing deliverables.
+
+My approach:
+1. PRIORITIZE ruthlessly — identify what MUST be done vs
+   what's nice-to-have
+2. COMMUNICATE early — if a deadline is at risk, I flag it
+   immediately rather than surprising stakeholders
+3. BREAK IT DOWN — large tasks feel overwhelming, small
+   tasks feel achievable
+4. FOCUS on quality for critical paths, defer non-critical
+   polish
+5. DON'T sacrifice tests — shortcuts here create more
+   deadline pressure later
+
+In one case, we had 5 days to deliver an API integration
+that was estimated at 10 days. I worked with my manager to
+descope non-essential features, focused on the critical
+endpoints, and delivered on time with full test coverage."` },
+      { q: "Have you ever disagreed with your team? How did you handle it?", priority: "med", a: `Show maturity, collaboration skills, and that you can disagree respectfully.`, code: `// Your answer:
+"Yes — at XYZ Company there was a discussion about whether to
+use raw SQL or ORM for a complex analytics query.
+
+My senior colleague preferred raw SQL for performance.
+I believed ORM with proper optimization would be maintainable
+and still performant.
+
+I didn't just push back — I wrote both implementations,
+benchmarked them, and presented the results showing ORM
+was within 15% of raw SQL performance while being far
+more maintainable and testable.
+
+My colleague appreciated the data-driven approach and we
+went with ORM. More importantly, we established a team
+convention: benchmark first, then decide.
+
+I believe the best technical decisions come from data and
+open discussion, not just seniority. But ultimately I
+respect the team's final decision and commit fully to it."` },
+      { q: "What are your strengths and weaknesses?", priority: "high", a: `Be genuine. For weaknesses, show self-awareness AND what you're doing to improve.`, code: `// Strengths:
+"My strongest areas are:
+1. Backend system design — I think naturally in terms of
+   scalability and performance
+2. Problem-solving — I find debugging and optimization
+   genuinely enjoyable
+3. Ownership mindset — when I take on something, I see it
+   through completely
+
+// Weakness (be genuine, show improvement):
+My weakness has been Docker and containerization. I've been
+working primarily with direct EC2 deployments, so Docker
+knowledge has been theoretical for me.
+
+I've recognized this gap and have been actively working on it:
+- Completed a Docker course
+- Containerized my side projects
+- Set up a local docker-compose environment for development
+
+I understand it's crucial for modern development and I'm
+committed to making it a strength."` },
+      { q: "Do you have any questions for us?", priority: "high", a: `ALWAYS have questions. It shows genuine interest. These are great ones to ask:`, code: `// Ask 2-3 of these:
+
+1. "What does the current tech stack look like for
+   your client projects?"
+   → Shows technical interest
+
+2. "How does the India team collaborate with US clients?
+   What does a typical workday look like?"
+   → Shows you thought about practical aspects
+
+3. "What would success look like in this role after
+   the first 3 months?"
+   → Shows you're result-oriented
+
+4. "What are the biggest technical challenges the
+   team is currently working through?"
+   → Shows problem-solving mindset
+
+5. "How does the Company approach learning and development
+   for engineers?"
+   → Especially relevant given the ₹30K certification benefit
+
+// AVOID asking:
+// - Salary at this stage (they said they'll discuss after eval)
+// - Leave policies
+// - "When will I be promoted?"` },
+    ]
+  }
+];
+
+let doneItems = {};
+try { doneItems = JSON.parse(localStorage.getItem('done') || '{}'); } catch(e) {}
+let totalDone = Object.values(doneItems).filter(Boolean).length;
+
+function updateProgress() {
+  const total = 140;
+  totalDone = Object.values(doneItems).filter(Boolean).length;
+  const pct = Math.round((totalDone / total) * 100);
+  document.getElementById('barFill').style.width = pct + '%';
+  document.getElementById('progress-text').textContent = `${totalDone} / ${total}`;
+  try { localStorage.setItem('done', JSON.stringify(doneItems)); } catch(e) {}
+}
+
+function renderAll() {
+  const nav = document.getElementById('navBar');
+  nav.innerHTML = '<button class="nav-btn active" onclick="filterSection(\'all\', this)">All Topics</button>' +
+    data.map(s => `<button class="nav-btn" onclick="filterSection('${s.id}', this)">${s.icon} ${s.title}</button>`).join('');
+
+  const main = document.getElementById('mainContent');
+  main.innerHTML = data.map(section => `
+    <div class="section" data-section="${section.id}">
+      <div class="section-header">
+        <span class="section-icon">${section.icon}</span>
+        <span class="section-title">${section.title}</span>
+        <span class="section-count">${section.questions.length} Q</span>
+      </div>
+      ${section.questions.map((q, i) => renderCard(section.id, i, q)).join('')}
+    </div>
+  `).join('');
+
+  updateProgress();
+}
+
+let qIndex = 0;
+function renderCard(secId, i, q) {
+  const id = `${secId}_${i}`;
+  qIndex++;
+  const done = doneItems[id] ? 'done' : '';
+  const priorityTag = q.priority === 'high' ? '<span class="priority high">MUST KNOW</span>' : '';
+
+  let tableHtml = '';
+  if (q.table) {
+    const [header, ...rows] = q.table;
+    tableHtml = `<div class="table-wrap"><table>
+      <tr>${header.map(h => `<th>${h}</th>`).join('')}</tr>
+      ${rows.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}
+    </table></div>`;
+  }
+
+  const codeHtml = q.code ? `<div class="code-block">${escHtml(q.code.trim())}</div>` : '';
+
+  return `
+    <div class="qa-card ${done}" id="card_${id}">
+      <div class="q-header" onclick="toggleCard('${id}')">
+        <span class="q-num">Q${qIndex}</span>
+        <span class="q-text">${q.q}${priorityTag}</span>
+        <div class="q-actions">
+          <button class="check-btn" onclick="markDone(event, '${id}')">✓</button>
+          <span class="toggle-icon">▼</span>
+        </div>
+      </div>
+      <div class="q-answer">
+        <div class="answer-text">${q.a}</div>
+        ${tableHtml}
+        ${codeHtml}
+      </div>
+    </div>`;
+}
+
+function escHtml(s) {
+  return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+
+function toggleCard(id) {
+  const card = document.getElementById('card_' + id);
+  card.classList.toggle('open');
+}
+
+function markDone(e, id) {
+  e.stopPropagation();
+  doneItems[id] = !doneItems[id];
+  const card = document.getElementById('card_' + id);
+  card.classList.toggle('done', doneItems[id]);
+  updateProgress();
+}
+
+function filterSection(id, btn) {
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.section').forEach(s => {
+    s.style.display = (id === 'all' || s.dataset.section === id) ? 'block' : 'none';
+  });
+}
+
+function filterQuestions() {
+  const query = document.getElementById('searchInput').value.toLowerCase();
+  const cards = document.querySelectorAll('.qa-card');
+  const sections = document.querySelectorAll('.section');
+  let anyVisible = false;
+
+  sections.forEach(sec => {
+    let secVisible = false;
+    sec.querySelectorAll('.qa-card').forEach(card => {
+      const text = card.querySelector('.q-text').textContent.toLowerCase();
+      const match = !query || text.includes(query);
+      card.style.display = match ? 'block' : 'none';
+      if (match) { secVisible = true; anyVisible = true; }
+    });
+    sec.style.display = secVisible ? 'block' : 'none';
+  });
+
+  document.getElementById('noResults').style.display = anyVisible ? 'none' : 'block';
+}
+
+// Scroll top button
+window.addEventListener('scroll', () => {
+  document.getElementById('scrollTop').classList.toggle('visible', window.scrollY > 500);
+});
+
+document.addEventListener('DOMContentLoaded', renderAll);
+if (document.readyState !== 'loading') renderAll();
+</script>
+</body>
+</html>
